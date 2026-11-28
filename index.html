@@ -312,9 +312,9 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
 /* 最終更新日時（ISO形式・JST）。データを編集・追加したら必ずこの値を
    その編集日時に差し替えること。ヘッダーの「最終更新」表示と
    フッターの日付は、この値から自動で表示される。 */
-const UPDATED_AT = "2026-11-28T10:45:00+09:00";
+const UPDATED_AT = "2026-11-28T14:41:00+09:00";
 /* スプライトシートの寸法と、画像ファイル名→[シート番号,x,y,幅,高さ] の対応表（自動生成） */
-const SHEETS = [[2560,2560],[2560,2560],[2560,2560],[2560,2521],[2560,2560],[2560,2303],[2560,2524],[2560,2560],[2560,2560],[2560,2396],[2560,2550],[2560,2551],[2560,2410],[2560,2560],[2478,2560],[2560,2176],[2515,2560],[2560,2549],[2518,2560],[2505,2560],[2560,2110],[2560,2015],[2560,2125],[2560,2054],[2536,2560],[2560,2316],[2560,2512],[2560,2427],[2560,503],[2560,1280],[2560,1280],[2560,2560],[2560,2560],[2560,2560],[2560,2560],[2560,640],[2560,1920]];
+const SHEETS = [[2560,2560],[2560,2560],[2560,2560],[2560,2521],[2560,2560],[2560,2303],[2560,2524],[2560,2560],[2560,2560],[2560,2396],[2560,2550],[2560,2551],[2560,2410],[2560,2560],[2478,2560],[2560,2176],[2515,2560],[2560,2549],[2518,2560],[2505,2560],[2560,2110],[2560,2015],[2560,2125],[2560,2054],[2536,2560],[2560,2316],[2560,2512],[2560,2427],[2560,503],[2560,1280],[2560,1280],[2560,2560],[2560,2560],[2560,2560],[2560,2560],[2560,640],[2560,2560]];
 const SPRITES = {
 "ag-bm-horimatsu-mejirushi.jpg":[19,1956,1388,549,549],
 "ag-bm-jagzz-cankurenbo.jpg":[19,0,2011,549,549],
@@ -1242,7 +1242,10 @@ const SPRITES = {
 "bg-gundam-narabundesu-gm.jpg":[36,1280,640,640,640],
 "bg-haikyu-mejirushi-animal3.jpg":[36,1920,640,640,640],
 "bg-biohazard-mejirushi.jpg":[36,0,1280,640,640],
-"bg-gundam-mse31-special.jpg":[36,640,1280,640,640]
+"bg-gundam-mse31-special.jpg":[36,640,1280,640,640],
+"tta-love-zou.jpg":[36,1280,1280,640,640],
+"bushi-yeastken-pan-kago-figure.jpg":[36,1920,1280,640,640],
+"kitan-putitto-sanrio-suizokukan1.jpg":[36,0,1920,538,640]
 };
 const PRODUCTS = [
 /* ---------- 2026年9月・10月（過去分バックフィル第1弾） ---------- */
@@ -2379,7 +2382,11 @@ const PRODUCTS = [
 {n:"ゴジラ ロッカーキー風チャーム",m:"2027-04",t:"gacha",g:"mecha",d:"4月",p:400,k:"全5種",mk:"toho",md:"東宝",lu:"",c:"カラフルでポップなロッカーキー風デザイン。ゴジラや怪獣のデフォルメがかわいい。",img:"",b:"",a:"2026-11-28"},
 {n:"盗ットリポーチ",m:"2026-12",t:"gacha",g:"chara",d:"12月上旬より順次",p:null,k:"",mk:"brightlink",md:"ブライトリンク",lu:"",c:"11月から12月上旬に延期。発売時期を修正済み。",img:"",b:"",a:"2026-11-28"},
 {n:"ゲゲゲの鬼太郎 エコバッグコレクション",m:"2026-12",t:"gacha",g:"anime",d:"12月上旬より順次",p:400,k:"",mk:"brightlink",md:"ブライトリンク",lu:"",c:"11月から12月上旬に延期。発売時期を修正済み。",img:"",b:"",a:"2026-11-28"},
-{n:"バンザニャ〜",m:"2026-12",t:"gacha",g:"animal",d:"12月上旬より順次",p:null,k:"",mk:"brightlink",md:"ブライトリンク",lu:"",c:"11月から12月上旬に延期。発売時期を修正済み。",img:"",b:"",a:"2026-11-28"}
+{n:"バンザニャ〜",m:"2026-12",t:"gacha",g:"animal",d:"12月上旬より順次",p:null,k:"",mk:"brightlink",md:"ブライトリンク",lu:"",c:"11月から12月上旬に延期。発売時期を修正済み。",img:"",b:"",a:"2026-11-28"},
+/* ---------- 2026-11-28 昼更新で追加（11月分） ---------- */
+{n:"LOVE像",m:"2026-11",t:"gacha",g:"other",d:"11月23日週",p:400,k:"全4種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"大仏／半跏思惟像／風神／雷神",c:"仏像たちが指や手でハートを表現するフィギュア。風神と雷神を2体合わせると両手で大きなハートが完成。約4.6〜5.2cm。",img:"tta-love-zou.jpg",b:"",a:"2026-11-28"},
+{n:"PUTITTO サンリオキャラクターズ 水族館１",m:"2026-11",t:"gacha",g:"kawaii",d:"11月下旬",p:500,k:"全5種",mk:"kitanclub",md:"キタンクラブ",lu:"ハローキティ／イルカ、リトルツインスターズ／エイ、ポチャッコ／カワウソ、バッドばつ丸／あざらしの赤ちゃん、シナモロール／クラゲ",c:"サンリオキャラクターズと水族館の生き物の組み合わせがかわいい、コップのフチに飾るフィギュア。約30〜50mm。",img:"kitan-putitto-sanrio-suizokukan1.jpg",b:"",a:"2026-11-28"},
+{n:"いーすとけん。 パンのかご入りフィギュア",m:"2026-11",t:"gacha",g:"chara",d:"11月下旬",p:400,k:"全5種",mk:"bushiroad",md:"ブシロードクリエイティブ",lu:"",c:"パンのわんこ「いーすとけん。」がパンのかごに入ったフィギュアになって登場。",img:"bushi-yeastken-pan-kago-figure.jpg",b:"",a:"2026-11-28"}
 ];
 
 /* ============================================================
@@ -2850,8 +2857,7 @@ function openDetail(idx, opts){
     .sort((a,b)=> ((b[0].g===p.g)-(a[0].g===p.g)) || ((b[0].mk===p.mk)-(a[0].mk===p.mk)))
     .slice(0,6);
   sheet.innerHTML =
-    '<div class="sheet-head"><button type="button" class="back-btn" id="closeSheet">‹ もどる</button>'+
-    '<button type="button" class="copy-btn" id="copyLinkBtn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>この商品のリンクをコピー</button></div>'+
+    '<div class="sheet-head"><button type="button" class="back-btn" id="closeSheet">‹ もどる</button></div>'+
     '<div class="sheet-body">'+
       '<div class="detail-badges badges" style="position:static">'+badgeHTML(p, !!p.a)+
         '<span class="badge" style="background:var(--beige);color:var(--ink)">'+GENRE_LABEL[p.g]+'</span></div>'+
@@ -2894,7 +2900,6 @@ function openDetail(idx, opts){
     related.forEach(([r,i])=>rg.appendChild(cardEl(r,i)));
   }
   sheet.querySelector("#closeSheet").addEventListener("click", closeDetail);
-  sheet.querySelector("#copyLinkBtn").addEventListener("click", ()=>copyProductLink(idx));
   sheet.scrollTop = 0;
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -2938,56 +2943,6 @@ window.addEventListener("popstate", ()=>{
   closeDetailUI();
   if(h.m && isTabKey(h.m) && h.m!==state.month) selectMonth(h.m, {skipHash:true});
 });
-
-/* ---- 商品リンクのコピー ----
-   コピーするURLは表示環境に依存させないこと。アプリ内プレビューから
-   コピーすると location.origin が内部プレビューのアドレスになってしまい、
-   通常のブラウザやThreadsから開けないURLになるため、公開ページの
-   固定URLをベースに組み立てる。 */
-const PUBLIC_BASE_URL = "https://maru-gacha.github.io/gacha-suke/";
-function productURL(idx){
-  /* 商品IDはクエリ（?p=）とハッシュ（#p=）の両方に入れる。
-     公開ページのラッパーが片方を落としても、残った方から
-     ページ側で商品を復元できるようにするため。 */
-  return PUBLIC_BASE_URL + "p/" + PID_LIST[idx] + ".html";
-}
-function fallbackCopy(text){
-  try{
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly","");
-    ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return !!ok;
-  }catch(e){ return false; }
-}
-let toastTimer = null;
-function showToast(msg){
-  let t = $("copyToast");
-  if(!t){
-    t = document.createElement("div");
-    t.id = "copyToast"; t.className = "copy-toast";
-    t.setAttribute("role","status");
-    document.body.appendChild(t);
-  }
-  t.textContent = msg;
-  t.classList.add("show");
-  if(toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
-}
-function copyProductLink(idx){
-  const url = productURL(idx);
-  const done = ok => showToast(ok ? "この商品のリンクをコピーしました" : "コピーできませんでした");
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(()=>done(true), ()=>done(fallbackCopy(url)));
-  }else{
-    done(fallbackCopy(url));
-  }
-}
 
 render();
 
