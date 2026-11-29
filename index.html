@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ガチャ発売スケジュール｜ガチャ・食玩の新作発売日まとめ</title>
-<meta name="description" content="ガチャ・カプセルトイと食玩の新作発売日を月別にまとめたスケジュールサイト。発売時期・価格・全種数・メーカー情報をまとめて掲載し、楽天市場やAmazonなど通販で探せる検索リンク付きです。毎日の更新で、気になる新作や再販情報を見逃しません。">
-<meta property="og:title" content="ガチャ発売スケジュール｜ガチャ・食玩の新作発売日まとめ">
-<meta property="og:description" content="ガチャ・カプセルトイと食玩の新作発売日を月別にまとめたスケジュールサイト。発売時期・価格・全種数・メーカー情報をまとめて掲載し、楽天市場やAmazonなど通販で探せる検索リンク付きです。毎日の更新で、気になる新作や再販情報を見逃しません。">
+<title>ガチャ発売スケジュール｜ガチャ・食玩・プライズ・一番くじの新作発売日まとめ</title>
+<meta name="description" content="ガチャ・カプセルトイ、食玩、プライズ景品、一番くじの新作発売日をジャンル別にまとめたスケジュールサイト。発売時期・価格・全種数・メーカー情報をまとめて掲載し、楽天市場やAmazonなど通販で探せる検索リンク付きです。毎日の更新で、気になる新作や再販情報を見逃しません。">
+<meta property="og:title" content="ガチャ発売スケジュール｜ガチャ・食玩・プライズ・一番くじの新作発売日まとめ">
+<meta property="og:description" content="ガチャ・カプセルトイ、食玩、プライズ景品、一番くじの新作発売日をジャンル別にまとめたスケジュールサイト。発売時期・価格・全種数・メーカー情報をまとめて掲載し、楽天市場やAmazonなど通販で探せる検索リンク付きです。毎日の更新で、気になる新作や再販情報を見逃しません。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maru-gacha.github.io/gacha-suke/">
 <link rel="icon" href="data:,">
@@ -142,6 +142,8 @@ input,select{font-family:inherit}
 .badge{font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:2px 9px;line-height:1.5}
 .badge.type-gacha{background:var(--accent-deep)}
 .badge.type-shokugan{background:#e8a13c}
+.badge.type-prize{background:#2f9e8f}
+.badge.type-kuji{background:#c8402a}
 .badge.re{background:var(--badge-re)}
 .badge.fukko{background:#7d6bc4}
 .badge.unconf{background:#fff;color:#9a7b4f;border:1.5px solid #d9b96a;font-size:10.5px}
@@ -158,6 +160,12 @@ input,select{font-family:inherit}
 .card-meta{margin-top:auto;padding-top:5px;font-size:12px;color:var(--ink-soft);font-weight:500}
 .card-meta .price{color:var(--accent-deep);font-weight:800;font-size:13px}
 .empty-msg{grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--ink-soft);font-weight:700;background:var(--card);border:1px dashed var(--line);border-radius:18px}
+.group-head{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:17px;font-weight:800;border-left:5px solid var(--accent);padding-left:9px;line-height:1.4}
+.group-head:first-child{margin-top:2px}
+.group-head .gcnt{font-size:12px;color:var(--ink-soft);font-weight:700}
+.group-head.past-head{border-left-color:#b08d4f;color:#7a5f33}
+@media (prefers-color-scheme: dark){.group-head.past-head{color:#d9bc7f}}
+.grid>.past-note{grid-column:1/-1;margin-top:2px}
 
 /* ---------- detail overlay ---------- */
 .overlay{
@@ -254,14 +262,14 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
     </svg>
     <div>
       <div class="site-title"><span class="accent">ガチャ</span>発売スケジュール</div>
-      <div class="site-sub">ガチャガチャOLが調べた、ガチャ＆食玩の発売予定まとめ</div>
+      <div class="site-sub">ガチャガチャOLが調べた、ガチャ・食玩・プライズ・一番くじの発売予定まとめ</div>
       <div class="site-stats" id="siteStats" aria-label="掲載件数と最終更新日時"></div>
     </div>
   </div>
 </header>
 
 <div class="wrap">
-  <nav class="month-tabs" id="monthTabs" aria-label="発売月"></nav>
+  <nav class="month-tabs" id="monthTabs" aria-label="ジャンル"></nav>
 
   <div class="controls">
     <div class="search-row">
@@ -271,7 +279,7 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
       </div>
       <select class="maker-select" id="makerSelect" aria-label="メーカーで絞り込み"></select>
     </div>
-    <div class="chip-row" id="typeChips" role="group" aria-label="ガチャ・食玩で絞り込み"></div>
+    <div class="chip-row" id="typeChips" role="group" aria-label="種類で絞り込み"></div>
     <div class="chip-row" id="genreChips" role="group" aria-label="ジャンルで絞り込み"></div>
   </div>
 
@@ -300,7 +308,7 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
 <script>
 /* ============================================================
    商品データ（差し替え・追加はこの配列を編集するだけ）
-   m: 発売月 "2026-11" のような形式 / t: "gacha"|"shokugan" / g: ジャンルキー
+   m: 発売月 "2026-11" のような形式 / t: "gacha"|"shokugan"|"prize"|"kuji" / g: ジャンルキー
    d: 発売時期 / p: 価格(円・税込) null=未確認 / k: 種類数
    mk: メーカーキー / md: メーカー表示名 / lu: ラインナップ
    c: ひと言コメント / img: 画像ファイル名（""=なし）。実画像は assets/sheet-*.webp の
@@ -313,9 +321,9 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
 /* 最終更新日時（ISO形式・JST）。データを編集・追加したら必ずこの値を
    その編集日時に差し替えること。ヘッダーの「最終更新」表示と
    フッターの日付は、この値から自動で表示される。 */
-const UPDATED_AT = "2026-11-29T10:22:00+09:00";
+const UPDATED_AT = "2026-11-29T21:54:00+09:00";
 /* スプライトシートの寸法と、画像ファイル名→[シート番号,x,y,幅,高さ] の対応表（自動生成） */
-const SHEETS = [[2560, 2560], [2560, 2560], [2560, 2560], [2560, 2521], [2560, 2560], [2560, 2303], [2560, 2524], [2560, 2560], [2560, 2560], [2560, 2396], [2560, 2550], [2560, 2551], [2560, 2410], [2560, 2560], [2478, 2560], [2560, 2176], [2515, 2560], [2560, 2549], [2518, 2560], [2505, 2560], [2560, 2110], [2560, 2015], [2560, 2125], [2560, 2054], [2536, 2560], [2560, 2316], [2560, 2512], [2560, 2427], [2560, 503], [2560, 1280], [2560, 1280], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 640], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560]];
+const SHEETS = [[2560, 2560], [2560, 2560], [2560, 2560], [2560, 2521], [2560, 2560], [2560, 2303], [2560, 2524], [2560, 2560], [2560, 2560], [2560, 2396], [2560, 2550], [2560, 2551], [2560, 2410], [2560, 2560], [2478, 2560], [2560, 2176], [2515, 2560], [2560, 2549], [2518, 2560], [2505, 2560], [2560, 2110], [2560, 2015], [2560, 2125], [2560, 2054], [2536, 2560], [2560, 2316], [2560, 2512], [2560, 2427], [2560, 503], [2560, 1280], [2560, 1280], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 640], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2400], [2560, 2400], [2560, 2400], [2560, 2400], [2560, 2400], [2560, 2400], [2560, 2400], [2560, 2400], [2560, 2400]];
 const SPRITES = {
 "ag-bm-horimatsu-mejirushi.jpg":[19,1956,1388,549,549],
 "ag-bm-jagzz-cankurenbo.jpg":[19,0,2011,549,549],
@@ -1405,7 +1413,87 @@ const SPRITES = {
 "tta-Y911125.jpg":[46, 1920, 1280, 640, 640],
 "kitan-touch-koneko-marker-charm.jpg":[46, 0, 1920, 538, 640],
 "kitan-aitu-mingei.jpg":[46, 538, 1920, 538, 640],
-"kitan-osanpokaeru-fit-houseki.jpg":[46, 1076, 1920, 538, 640]
+"kitan-osanpokaeru-fit-houseki.jpg":[46, 1076, 1920, 538, 640],
+"banpresto-2692431.jpg":[47,0,0,800,800],
+"banpresto-2848125.jpg":[47,800,0,800,800],
+"banpresto-2826609.jpg":[47,1600,0,800,800],
+"banpresto-2838444.jpg":[47,0,800,800,800],
+"banpresto-2845226.jpg":[47,800,800,800,800],
+"banpresto-2819842.jpg":[47,1600,800,800,800],
+"banpresto-2805908.jpg":[47,0,1600,800,800],
+"banpresto-2842102.jpg":[47,800,1600,800,800],
+"banpresto-2842106.jpg":[47,1600,1600,800,800],
+"banpresto-2798937.jpg":[48,0,0,800,800],
+"banpresto-2840179.jpg":[48,800,0,800,800],
+"banpresto-2842094.jpg":[48,1600,0,800,800],
+"banpresto-2842104.jpg":[48,0,800,800,800],
+"banpresto-2844192.jpg":[48,800,800,800,800],
+"banpresto-2823005.jpg":[48,1600,800,800,800],
+"banpresto-2753231.jpg":[48,0,1600,800,800],
+"banpresto-2824907.jpg":[48,800,1600,800,800],
+"banpresto-2814024.jpg":[48,1600,1600,800,800],
+"banpresto-2802484.jpg":[49,0,0,800,800],
+"banpresto-2802485.jpg":[49,800,0,800,800],
+"banpresto-2842091.jpg":[49,1600,0,800,800],
+"banpresto-2837595.jpg":[49,0,800,800,800],
+"banpresto-2855162.jpg":[49,800,800,800,800],
+"banpresto-2816295.jpg":[49,1600,800,800,800],
+"banpresto-2871195.jpg":[49,0,1600,800,800],
+"banpresto-2645839.jpg":[49,800,1600,800,800],
+"banpresto-2818227.jpg":[49,1600,1600,800,800],
+"banpresto-2789448.jpg":[50,0,0,800,800],
+"banpresto-2789449.jpg":[50,800,0,800,800],
+"banpresto-2842093.jpg":[50,1600,0,800,800],
+"banpresto-2847582.jpg":[50,0,800,800,800],
+"banpresto-2808746.jpg":[50,800,800,800,800],
+"banpresto-2856343.jpg":[50,1600,800,800,800],
+"furyu-22544.webp":[50,0,1600,800,800],
+"furyu-22545.webp":[50,800,1600,800,800],
+"furyu-22622.webp":[50,1600,1600,800,800],
+"furyu-22623.webp":[51,0,0,800,800],
+"furyu-22298.webp":[51,800,0,800,800],
+"furyu-22383.webp":[51,1600,0,800,800],
+"furyu-22365.webp":[51,0,800,800,800],
+"furyu-22572.webp":[51,800,800,800,800],
+"furyu-22954.webp":[51,1600,800,800,800],
+"furyu-22306.webp":[51,0,1600,800,800],
+"furyu-22413.webp":[51,800,1600,800,800],
+"furyu-22571.webp":[51,1600,1600,800,800],
+"furyu-22598.webp":[52,0,0,800,800],
+"furyu-22307.webp":[52,800,0,800,800],
+"furyu-22310.webp":[52,1600,0,800,800],
+"furyu-22542.webp":[52,0,800,800,800],
+"furyu-22543.webp":[52,800,800,800,800],
+"furyu-22547.webp":[52,1600,800,800,800],
+"furyu-22569.webp":[52,0,1600,800,800],
+"furyu-23451.webp":[52,800,1600,800,800],
+"furyu-23397.webp":[52,1600,1600,800,800],
+"furyu-23523.webp":[53,0,0,800,800],
+"furyu-22546.webp":[53,800,0,800,800],
+"furyu-22551.webp":[53,1600,0,800,800],
+"sega-D123392.webp":[53,0,800,800,800],
+"sega-D123393.webp":[53,800,800,800,800],
+"sega-D123492.webp":[53,1600,800,800,800],
+"sega-D123495.webp":[53,0,1600,800,800],
+"sega-D123493.webp":[53,800,1600,800,800],
+"sega-D123494.webp":[53,1600,1600,800,800],
+"sega-D123507.webp":[54,0,0,800,800],
+"sega-B122797.webp":[54,800,0,800,800],
+"sega-B122798.webp":[54,1600,0,800,800],
+"sega-D123508.webp":[54,0,800,800,800],
+"sega-H120641.webp":[54,800,800,800,800],
+"sega-K121204.webp":[54,1600,800,800,800],
+"sega-K121205.webp":[54,0,1600,800,800],
+"sega-Y120737.webp":[54,800,1600,800,800],
+"sega-Y120779.webp":[54,1600,1600,800,800],
+"sega-Y120780.webp":[55,0,0,800,800],
+"sega-K121209.webp":[55,800,0,800,800],
+"sega-K121212.webp":[55,1600,0,800,800],
+"sega-B122901.webp":[55,0,800,800,800],
+"sega-D123541.webp":[55,800,800,800,800],
+"sega-H120630.webp":[55,1600,800,800,800],
+"sega-B122670.webp":[55,0,1600,800,800],
+"taito-0480526800.jpg":[55,800,1600,500,500]
 };
 const PRODUCTS = [
 /* ---------- 2026年9月・10月（過去分バックフィル第1弾） ---------- */
@@ -2778,6 +2866,118 @@ PRODUCTS.push(
 {n:"まんまるどうぶつ まんまるいぬ やんちゃ編",past:1,m:"past",t:"gacha",g:"other",d:"2013年3月発売",p:200,k:"全7種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"",c:"",img:"s3-past-manmaru-inu-yancha.jpg",b:"",pb:"公式商品ページで「大好評の『まんまるどうぶつ』シリーズ最新作」と明記された2013年の一弾。同シリーズは息が長く、2026年4月にも「まんまるどうぶつ まんまるいぬ めじるしガチャマスコット」が発売されている現行継続シリーズ。",buy:"楽天 未確認（コンプリートセットの明示確認まで至らず）／Amazon 未確認"},
 {n:"まちぼうけ パンの場合",past:1,m:"past",t:"gacha",g:"other",d:"2022年8月発売",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"食パン／トースト／メロンパン／クロワッサン／パンのたね",c:"",img:"s3-past-machiboke-pan1.jpg",b:"",pb:"「パンの場合」はその後 その2〜その5を経て、その6が2026年9月に発売されるまで続いた人気サブシリーズの初弾。派生の「めじるしアクセサリー」版も再販が公式明記されている。",buy:"楽天 未確認／Amazon 未確認"}
 );
+
+/* ---------- 2026年12月 プライズ（UFOキャッチャー景品・2026-11-29 新規掲載） ---------- */
+/* 出典: ~/workspace/threads-research/prize-2026-12.md（バンプレスト／フリュー／セガ／タイトー公式情報・全80件）
+   価格はプライズ景品のため p:null とし、表示側で「プライズ景品（非売品）」になる。
+   d はメーカー公式表記の入荷時期をそのまま使用。 */
+PRODUCTS.push(
+{n:"ポケットモンスター めちゃもふぐっとぬいぐるみ～ヌオー～",m:"2026-12",t:"prize",g:"game",d:"2026年12月3日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2692431.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター フェイスぬいぐるみバンド～カビゴン・ポッチャマ・パチリス・カヌチャン～",m:"2026-12",t:"prize",g:"game",d:"2026年12月3日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2848125.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター めちゃもふぐっとぬいぐるみ～ルカリオ～",m:"2026-12",t:"prize",g:"game",d:"2026年12月8日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2826609.jpg",b:"",a:"2026-11-29"},
+{n:"僕のヒーローアカデミア Figuno-IZUKU MIDORIYA・OCHACO URARAKA-",m:"2026-12",t:"prize",g:"anime",d:"2026年12月8日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2838444.jpg",b:"",a:"2026-11-29"},
+{n:"星のカービィ SOFVIMATES～カービィ（もぐもぐver.）～",m:"2026-12",t:"prize",g:"game",d:"2026年12月8日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2845226.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ ふわもふなりきり-シナモロール-",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月8日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2819842.jpg",b:"",a:"2026-11-29"},
+{n:"ドラゴンボールZ G×materia FRIEZA Ⅲ",m:"2026-12",t:"prize",g:"anime",d:"2026年12月10日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2805908.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター ほっこりいやされ顔型クッション～カビゴン～",m:"2026-12",t:"prize",g:"game",d:"2026年12月10日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2842102.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター ぬいぐるみ～フシギダネ・チコリータ・ハネッコ～",m:"2026-12",t:"prize",g:"game",d:"2026年12月10日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2842106.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター めちゃもふぐっとぬいぐるみ～ホゲータ～元気いっぱいver.",m:"2026-12",t:"prize",g:"game",d:"2026年12月15日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2798937.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター SOFVIMATES～カメックス～",m:"2026-12",t:"prize",g:"game",d:"2026年12月15日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2840179.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター ぐらぶらりんぬいぐるみ～ピチュー・ソーナンス・マネネ～",m:"2026-12",t:"prize",g:"game",d:"2026年12月17日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2842094.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター もふぐっと カラーセレクションぬいぐるみ white～トゲキッス・ユキハミ～",m:"2026-12",t:"prize",g:"game",d:"2026年12月17日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2842104.jpg",b:"",a:"2026-11-29"},
+{n:"アニメ「鬼滅の刃」 Figuno-ZENITSU AGATSUMA・INOSUKE HASHIBIRA-",m:"2026-12",t:"prize",g:"anime",d:"2026年12月17日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2844192.jpg",b:"",a:"2026-11-29"},
+{n:"アニメ「鬼滅の刃」 GLITTER&GLAMOURS-SHINOBU KOCHO-Ⅱ",m:"2026-12",t:"prize",g:"anime",d:"2026年12月17日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2823005.jpg",b:"",a:"2026-11-29"},
+{n:"アニメ「鬼滅の刃」 GLITTER&GLAMOURS-KANAO TSUYURI-Ⅱ",m:"2026-12",t:"prize",g:"anime",d:"2026年12月17日（木） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2753231.jpg",b:"",a:"2026-11-29"},
+{n:"ドラゴンボール超 めちゃなが神龍ぬいぐるみ",m:"2026-12",t:"prize",g:"anime",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2824907.jpg",b:"",a:"2026-11-29"},
+{n:"ワンピース ワールドコレクタブルフィギュア-エルバフ編2-",m:"2026-12",t:"prize",g:"anime",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2814024.jpg",b:"",a:"2026-11-29"},
+{n:"アニメ「僕のヒーローアカデミア」10周年THE AMAZING HEROES-IZUKU MIDORIYA-",m:"2026-12",t:"prize",g:"anime",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2802484.jpg",b:"",a:"2026-11-29"},
+{n:"アニメ「僕のヒーローアカデミア」10周年 THE AMAZING HEROES-ALL MIGHT-",m:"2026-12",t:"prize",g:"anime",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2802485.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター もふぐっと しっぽみてみて！ぬいぐるみ～ペルシアン・ヒメグマ～",m:"2026-12",t:"prize",g:"game",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2842091.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ ぷちころフレンズ～ぎゅーして～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2837595.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ フォトフレームフィギュア～ハローキティ～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2855162.jpg",b:"",a:"2026-11-29"},
+{n:"たまごっち もふぐっとぬいぐるみ～Tamagotchi Paradise～vol.2",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2816295.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ むにっとハートライト-リトルツインスターズ-",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月22日（火） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2871195.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター めちゃもふぐっとぬいぐるみ～コイキング～",m:"2026-12",t:"prize",g:"game",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2645839.jpg",b:"",a:"2026-11-29"},
+{n:"ワンピース GLITTER&GLAMOURS-ST. GUNKO-",m:"2026-12",t:"prize",g:"anime",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2818227.jpg",b:"",a:"2026-11-29"},
+{n:"ドラゴンボールZ MATCH MAKERS 超サイヤ人孫悟空（VSブロリー）",m:"2026-12",t:"prize",g:"anime",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2789448.jpg",b:"",a:"2026-11-29"},
+{n:"ドラゴンボールZ MATCH MAKERS ブロリー（VS超サイヤ人孫悟空）",m:"2026-12",t:"prize",g:"anime",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2789449.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター カラーセレクションぬいぐるみ white～トサキント・トゲチック・クマシュン～",m:"2026-12",t:"prize",g:"game",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2842093.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター いろんなおかおぬいぐるみ～ニャース・ヌメラ～",m:"2026-12",t:"prize",g:"game",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2847582.jpg",b:"",a:"2026-11-29"},
+{n:"アニメ「鬼滅の刃」 Grandista-DOMA-Ⅱ",m:"2026-12",t:"prize",g:"anime",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2808746.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ 着ぐるみフィギュアキーホルダー～ハローキティ小悪魔ver.～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月23日（水） より順次登場予定",p:null,k:"",mk:"banpresto",md:"バンプレスト",lu:"",c:"",img:"banpresto-2856343.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ くりっぴぃ ぬいぐるみ～ギャルべび♡マイメロディ・クロミ・ウサハナ～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全3種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22544.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ くりっぴぃ ぬいぐるみ～ギャルべび♡チャーミーキティ・シナモロール・ポムポムプリン～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全3種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22545.webp",b:"",a:"2026-11-29"},
+{n:"HUNTER×HUNTER ぬーどるストッパーフィギュアークロロ=ルシルフルーVol.2",m:"2026-12",t:"prize",g:"anime",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22622.webp",b:"",a:"2026-11-29"},
+{n:"HUNTER×HUNTER ぬーどるストッパーフィギュアーパクノダー",m:"2026-12",t:"prize",g:"anime",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22623.webp",b:"",a:"2026-11-29"},
+{n:"星のカービィ いっしょにごろりん星ブロックBIGぬいぐるみ",m:"2026-12",t:"prize",g:"game",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22298.webp",b:"",a:"2026-11-29"},
+{n:"ポムポムプリン 巻き毛ちゃんBIGぬいぐるみ～アニバーサリーイヤー～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22383.webp",b:"",a:"2026-11-29"},
+{n:"マイメロディ・クロミ きゅるりんBIGぬいぐるみ～ホワイト＆ブラック～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全2種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22365.webp",b:"",a:"2026-11-29"},
+{n:"クロミ もっと！むにっとかわいいセリフ付きマスコット",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第1週（12月1日〜12月5日）登場予定",p:null,k:"全4種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22572.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ 色んな表情マスコットvol.7",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第2週（12月6日〜12月12日）登場予定",p:null,k:"全4種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22954.webp",b:"",a:"2026-11-29"},
+{n:"初音ミク きゅるまるBIGぬいぐるみー青薔薇ver.ー",m:"2026-12",t:"prize",g:"game",d:"2026年12月第2週（12月6日〜12月12日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22306.webp",b:"",a:"2026-11-29"},
+{n:"パンダ ハローキティ ギャルべび♡BIGぬいぐるみ",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第2週（12月6日〜12月12日）登場予定",p:null,k:"全2種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22413.webp",b:"",a:"2026-11-29"},
+{n:"クロミ BIGリボンマスコット",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第2週（12月6日〜12月12日）登場予定",p:null,k:"全6種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22571.webp",b:"",a:"2026-11-29"},
+{n:"エスターバニー ミニリュックポーチ",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第2週（12月6日〜12月12日）登場予定",p:null,k:"全3種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22598.webp",b:"",a:"2026-11-29"},
+{n:"初音ミク ムチュートフィギュアーチアガールー",m:"2026-12",t:"prize",g:"game",d:"2026年12月第3週（12月13日〜12月19日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22307.webp",b:"",a:"2026-11-29"},
+{n:"劇場版『僕のヒーローアカデミア THE MOVIE ユアネクスト』 ちょぴぬいぷち③",m:"2026-12",t:"prize",g:"anime",d:"2026年12月第3週（12月13日〜12月19日）登場予定",p:null,k:"全5種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22310.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ ギャルべび♡BIGぬいぐるみ～マイメロディ・クロミ・ウサハナ～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第3週（12月13日〜12月19日）登場予定",p:null,k:"全3種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22542.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ ギャルべび♡BIGぬいぐるみ～チャーミーキティ・シナモロール・ポムポムプリン～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第3週（12月13日〜12月19日）登場予定",p:null,k:"全3種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22543.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ ギャルべび♡ファーチャーム",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第3週（12月13日〜12月19日）登場予定",p:null,k:"全6種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22547.webp",b:"",a:"2026-11-29"},
+{n:"クロミ かまって超BIGぬいぐるみ",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第3週（12月13日〜12月19日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22569.webp",b:"",a:"2026-11-29"},
+{n:"マイメロディ だっこだっこ！超BIGぬいぐるみ",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第3週（12月13日〜12月19日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-23451.webp",b:"",a:"2026-11-29"},
+{n:"アニメ「鬼滅の刃」 もちぴこマスコット④",m:"2026-12",t:"prize",g:"anime",d:"2026年12月第4週（12月20日〜12月26日）登場予定",p:null,k:"全3種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-23397.webp",b:"",a:"2026-11-29"},
+{n:"アニメ「鬼滅の刃」 ぬーどるストッパーフィギュアー煉獄杏寿郎×クラフトホリックー",m:"2026-12",t:"prize",g:"anime",d:"2026年12月第4週（12月20日〜12月26日）登場予定",p:null,k:"全1種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-23523.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ くりっぴぃ ぬいぐるみ～だっこだっこ！～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第4週（12月20日〜12月26日）登場予定",p:null,k:"全3種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22546.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ リボンエンジェルセリフ付きマスコット",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月第4週（12月20日〜12月26日）登場予定",p:null,k:"全4種",mk:"furyu",md:"フリュー",lu:"",c:"",img:"furyu-22551.webp",b:"",a:"2026-11-29"},
+{n:"呪術廻戦 死滅回游 Luminasta ‐虎杖悠仁‐",m:"2026-12",t:"prize",g:"anime",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123392.webp",b:"",a:"2026-11-29"},
+{n:"呪術廻戦 死滅回游 Luminasta ‐日車寛見‐",m:"2026-12",t:"prize",g:"anime",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123393.webp",b:"",a:"2026-11-29"},
+{n:"呪術廻戦 死滅回游 Luminasta ‐伏黒恵‐",m:"2026-12",t:"prize",g:"anime",d:"2026年12月25日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123492.webp",b:"",a:"2026-11-29"},
+{n:"初音ミクシリーズ Luminasta ‐初音ミク×シナモロール‐",m:"2026-12",t:"prize",g:"game",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123495.webp",b:"",a:"2026-11-29"},
+{n:"初音ミクシリーズ Luminasta ‐初音ミク‐Wandering Minstrel‐",m:"2026-12",t:"prize",g:"game",d:"2026年12月18日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123493.webp",b:"",a:"2026-11-29"},
+{n:"初音ミク ハイプレミアムフィギュア もこもこクリスマス",m:"2026-12",t:"prize",g:"game",d:"2026年12月11日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123494.webp",b:"",a:"2026-11-29"},
+{n:"鬼滅の刃 FIGURIZMα ‐甘露寺蜜璃‐",m:"2026-12",t:"prize",g:"anime",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123507.webp",b:"",a:"2026-11-29"},
+{n:"TVアニメ『薬屋のひとりごと』 あいぬい ミニぬいぐるみ Vol.1",m:"2026-12",t:"prize",g:"anime",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-B122797.webp",b:"",a:"2026-11-29"},
+{n:"TVアニメ『薬屋のひとりごと』 あいぬい ミニぬいぐるみ Vol.2",m:"2026-12",t:"prize",g:"anime",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-B122798.webp",b:"",a:"2026-11-29"},
+{n:"アニメ『薬屋のひとりごと』 Luminasta ‐猫猫‐薬と好奇心",m:"2026-12",t:"prize",g:"anime",d:"2026年12月25日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123508.webp",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ スーパーギガザッカぐらもっちクッションVol.3",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-H120641.webp",b:"",a:"2026-11-29"},
+{n:"ゆるかわ サンリオキャラクターズ マスコット Paradise Lost Vol.1",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-K121204.webp",b:"",a:"2026-11-29"},
+{n:"ゆるかわ サンリオキャラクターズ マスコット Paradise Lost Vol.2",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-K121205.webp",b:"",a:"2026-11-29"},
+{n:"ゆるかわ サンリオキャラクターズ でかぱる ‐バッドばつ丸‐",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月4日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-Y120737.webp",b:"",a:"2026-11-29"},
+{n:"ゆるかわ サンリオキャラクターズ LLぬいぐるみ ‐耳結びリボン シナモロール‐",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月11日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-Y120779.webp",b:"",a:"2026-11-29"},
+{n:"ゆるかわ サンリオキャラクターズ LLぬいぐるみ ‐耳結びリボン クロミ‐",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月11日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-Y120780.webp",b:"",a:"2026-11-29"},
+{n:"ゆるかわ サンリオキャラクターズ マスコット 耳結びリボン",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月18日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-K121209.webp",b:"",a:"2026-11-29"},
+{n:"ゆるかわ サンリオキャラクターズ マスコット Mellow Mode おとまりVer.",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月25日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-K121212.webp",b:"",a:"2026-11-29"},
+{n:"ポムポムプリン Lぬいぐるみ ～ポムポムヒーロー～",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月25日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-B122901.webp",b:"",a:"2026-11-29"},
+{n:"ちいかわ プレミアムドームクッション ‐ラッコ&古本屋‐",m:"2026-12",t:"prize",g:"kawaii",d:"2026年12月18日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-D123541.webp",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター プラチナムザッカ ふわふわビッグ毛布",m:"2026-12",t:"prize",g:"game",d:"2026年12月11日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-H120630.webp",b:"",a:"2026-11-29"},
+{n:"おさるのジョージ Lぬいぐるみ ウィンタースタイル",m:"2026-12",t:"prize",g:"chara",d:"2026年12月25日 より順次登場",p:null,k:"",mk:"sega",md:"セガ",lu:"",c:"",img:"sega-B122670.webp",b:"",a:"2026-11-29"},
+{n:"ドラゴンクエスト AM いつでもいっしょ！むにむにスライム（全2種・約12cm）",m:"2026-12",t:"prize",g:"game",d:"2026年12月1日より順次登場予定",p:null,k:"全2種",mk:"taito",md:"タイトー",lu:"",c:"",img:"taito-0480526800.jpg",b:"",a:"2026-11-29"}
+);
+/* ---------- 2026年12月 一番くじ（2026-11-29 新規掲載・全20件） ---------- */
+/* 出典: 一番くじ倶楽部（公式）。画像は未取得のため img:""（画像準備中）。
+   価格・種類数は公式で未確認のため p:null / k:""（表示は「未確認」）。 */
+PRODUCTS.push(
+{n:"一番くじ チェゴシム",m:"2026-12",t:"kuji",g:"kawaii",d:"2026年12月上旬",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ ヱヴァンゲリヲン新劇場版：破",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月5日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ ゼルダの伝説 ハイラルコレクション",m:"2026-12",t:"kuji",g:"game",d:"2026年12月5日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ 『劇場版 薬屋のひとりごと 亡妃の秘宝』",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月5日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月10日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ 学園アイドルマスター Part7",m:"2026-12",t:"kuji",g:"game",d:"2026年12月12日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番コフレ Lil ala mode ～Black Ribbon Collection～",m:"2026-12",t:"kuji",g:"kawaii",d:"2026年12月12日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ 金色のガッシュ！！",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月12日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ Pokémon 30th ANNIVERSARY vol.1（再販売）",m:"2026-12",t:"kuji",g:"game",d:"2026年12月14日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"再販",a:"2026-11-29"},
+{n:"一番くじ 生徒会にも穴はある!",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月14日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ 五等分の花嫁＊ 〜beachside memories〜",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月16日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ TVアニメ「らんま1/2」 ～中華コレクション～",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月18日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ 〈トイ・ストーリー〉Toys' Glorious Memories",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月19日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ Mrs. GREEN APPLE ～SCENT OF WINTER～",m:"2026-12",t:"kuji",g:"other",d:"2026年12月19日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ 鬼滅の刃 ～兄妹の鬼～",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月21日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ 新テニスの王子様 -オレは上に行くよ-",m:"2026-12",t:"kuji",g:"anime",d:"2026年12月24日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ Pokémon 30th ANNIVERSARY vol.2（再販売）",m:"2026-12",t:"kuji",g:"game",d:"2026年12月25日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"再販",a:"2026-11-29"},
+{n:"一番くじ Harry Potter ～Welcome to Hogwarts～",m:"2026-12",t:"kuji",g:"other",d:"2026年12月26日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ ブルーアーカイブ vol.4",m:"2026-12",t:"kuji",g:"game",d:"2026年12月26日",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"},
+{n:"一番くじ サラブレッド 第1R",m:"2026-12",t:"kuji",g:"other",d:"2026年12月発売（日付未確認）",p:null,k:"",mk:"ichibankuji",md:"バンダイスピリッツ（一番くじ）",lu:"",c:"",img:"",b:"",a:"2026-11-29"}
+);
 </script>
 
 <script>
@@ -2829,36 +3029,46 @@ const MAKERS = [
   ["toysspirits","トイズスピリッツ"],["skjapan","エスケイジャパン"],["ip4","IP4"],
   ["standstones","スタンド・ストーンズ"],["peanuts","ピーナッツ・クラブ"],["brightlink","ブライトリンク"],["toho","東宝"],
   ["bluemountain","ブルーマウンテン"],["unp","ウルトラニュープランニング"],["aeonfantasy","イオンファンタジー"],
-  ["pokemoncenter","ポケモンセンター"],["yell","エール"],["parade","パレード"],["mcdonalds","日本マクドナルド"],["unknown","その他・未確認"]
+  ["pokemoncenter","ポケモンセンター"],["yell","エール"],["parade","パレード"],["mcdonalds","日本マクドナルド"],
+  ["banpresto","バンプレスト"],["furyu","フリュー"],["sega","セガ"],["taito","タイトー"],["ichibankuji","バンダイスピリッツ（一番くじ）"],["unknown","その他・未確認"]
 ];
 const MONTHS = [...new Set(PRODUCTS.map(p=>p.m))].filter(m=>/^\d{4}-\d{2}$/.test(m)).sort();
 const monthLabel = m => { const [y,mo]=m.split("-"); return y+"年"+Number(mo)+"月"; };
 /* ---- 新着タブ ----
    a（追加日）がある商品を、追加日が新しい順に並べたものが新着。
-   同じ追加日の中では発売月が近い順（＝配列の並び順を保ちつつ月順）。
+   同じ追加日の中では、配列の後ろにあるもの（＝後から追加されたもの）から表示する。
    毎朝の更新で商品を追加するときは、その日の日付を a に付けるだけで
    自動的に新着タブの先頭に来る。 */
 const NEW_KEY = "new";
-const NEW_LIMIT = 60;
+const NEW_LIMIT = 120;
 const addedLabel = p => { if(!p.a) return ""; const parts=p.a.split("-"); return Number(parts[1])+"/"+Number(parts[2])+"追加"; };
 const addedFullLabel = p => { if(!p.a) return ""; const parts=p.a.split("-"); return parts[0]+"年"+Number(parts[1])+"月"+Number(parts[2])+"日"; };
 function newList(){
   return PRODUCTS.map((p,i)=>[p,i])
     .filter(([p])=>p.a)
-    .sort((x,y)=> (y[0].a.localeCompare(x[0].a)) || (x[0].m.localeCompare(y[0].m)) || (x[1]-y[1]))
+    .sort((x,y)=> (y[0].a.localeCompare(x[0].a)) || (y[1]-x[1]))
     .slice(0, NEW_LIMIT);
 }
-/* ---- 人気の過去作タブ ----
-   past:1 の商品（過去に発売された人気作）を並べたタブ。
-   発売月タブ・新着タブには混ざらない。価格は当時価格として表示する。 */
+/* ---- 人気の過去作 ----
+   past:1 の商品（過去に発売された人気作）。ガチャタブの末尾セクション
+   として表示する。新着タブには混ざらない。価格は当時価格として表示する。 */
 const PAST_KEY = "past";
 function pastList(){
   return PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>p.past);
 }
-const priceLabel = p => p.p==null ? "価格未確認" : p.p.toLocaleString("ja-JP")+"円";
+/* ---- メインタブ（ジャンル別） ----
+   先頭は「新着」、続いて ガチャ／食玩／プライズ／一番くじ のジャンルタブ。
+   ジャンルタブ内は発売月ごとの見出しでグループ化して表示する。 */
+const TAB_DEFS = [[NEW_KEY,"新着"],["gacha","ガチャ"],["shokugan","食玩"],["prize","プライズ"],["kuji","一番くじ"]];
+const TAB_LABEL = Object.fromEntries(TAB_DEFS);
+const TYPE_BADGE = {
+  gacha:["type-gacha","ガチャ"], shokugan:["type-shokugan","食玩"],
+  prize:["type-prize","プライズ"], kuji:["type-kuji","一番くじ"]
+};
+const priceLabel = p => p.t==="prize" ? "プライズ景品（非売品）" : p.p==null ? "価格未確認" : p.p.toLocaleString("ja-JP")+"円";
 const kindLabel  = p => p.k ? p.k : "種類数 未確認";
 
-const state = { month: MONTHS.includes("2026-12") ? "2026-12" : MONTHS[0], type:"all", genre:"all", maker:"all", q:"" };
+const state = { tab: NEW_KEY, type:"all", genre:"all", maker:"all", q:"" };
 
 const $ = id => document.getElementById(id);
 const grid = $("grid"), overlay = $("overlay"), sheet = $("sheet");
@@ -2884,50 +3094,30 @@ const grid = $("grid"), overlay = $("overlay"), sheet = $("sheet");
   }
 })();
 
-/* ---- month tabs ---- */
-function addTab(key){
-  const cnt = PRODUCTS.filter(p=>p.m===key).length;
+/* ---- メインタブ（新着＋ジャンル別） ---- */
+function tabCount(key){
+  if(key===NEW_KEY) return newList().length;
+  return PRODUCTS.filter(p=>!p.past && p.t===key).length;
+}
+TAB_DEFS.forEach(([key,label])=>{
   const b = document.createElement("button");
-  b.className="month-tab"; b.type="button";
-  b.setAttribute("aria-selected", key===state.month ? "true":"false");
-  b.textContent = monthLabel(key);
+  b.className = "month-tab" + (key===NEW_KEY ? " new-tab" : "");
+  b.type = "button";
+  b.setAttribute("aria-selected", key===state.tab ? "true":"false");
+  b.textContent = label;
   b.dataset.key = key;
-  const s=document.createElement("span"); s.className="cnt"; s.textContent=cnt+"件"; b.appendChild(s);
-  b.addEventListener("click",()=>selectMonth(key));
+  const s = document.createElement("span"); s.className = "cnt"; s.textContent = tabCount(key)+"件"; b.appendChild(s);
+  b.addEventListener("click", ()=>selectTab(key));
   $("monthTabs").appendChild(b);
-}
-function addNewTab(){
-  const cnt = newList().length;
-  const b = document.createElement("button");
-  b.className="month-tab new-tab"; b.type="button";
-  b.setAttribute("aria-selected", NEW_KEY===state.month ? "true":"false");
-  b.textContent = "新着";
-  b.dataset.key = NEW_KEY;
-  const s=document.createElement("span"); s.className="cnt"; s.textContent=cnt+"件"; b.appendChild(s);
-  b.addEventListener("click",()=>selectMonth(NEW_KEY));
-  $("monthTabs").appendChild(b);
-}
-function addPastTab(){
-  const cnt = pastList().length;
-  const b = document.createElement("button");
-  b.className="month-tab past-tab"; b.type="button";
-  b.setAttribute("aria-selected", PAST_KEY===state.month ? "true":"false");
-  b.textContent = "人気の過去作";
-  b.dataset.key = PAST_KEY;
-  const s=document.createElement("span"); s.className="cnt"; s.textContent=cnt+"件"; b.appendChild(s);
-  b.addEventListener("click",()=>selectMonth(PAST_KEY));
-  $("monthTabs").appendChild(b);
-}
-addNewTab();
-addPastTab();
-MONTHS.forEach(addTab);
+});
 
 /* ============================================================
    シェア用リンク（商品IDは ?p= と #p= の両方に載せる二重方式。
    公開ページのラッパーがフラグメントを内側へ渡さないため、ページ側は
    自URL・リファラ・親フレームの各経路から復元を試みる）
    - 商品詳細: ?p=<商品ID>#p=<商品ID> … そのURLを開くと該当商品の詳細が自動で開く
-   - 月タブ  : #m=2026-12（新着は #m=new、人気の過去作は #m=past）
+   - タブ    : #m=<タブキー>（新着は #m=new、ジャンルは #m=gacha など。
+               旧形式の #m=2026-12 や #m=past はガチャタブとして受け付ける）
    商品データにはID欄がないため、商品IDは「商品名・発売月・メーカー・
    発売時期表示」から決定的に生成する。データの並び順が変わっても
    同じ商品は同じIDになる（内容自体が変わらない限りリンクは切れない）。
@@ -3002,7 +3192,14 @@ function deepLinkParams(){
   });
   return merged;
 }
-function isTabKey(key){ return key===NEW_KEY || key===PAST_KEY || MONTHS.includes(key); }
+function isTabKey(key){ return TAB_DEFS.some(([k])=>k===key); }
+/* 旧URL（#m=2026-12 のような月キーや #m=past）で開かれた場合は、
+   ジャンルタブ構成に合わせてガチャタブへ寄せる */
+function resolveTabKey(key){
+  if(isTabKey(key)) return key;
+  if(key===PAST_KEY || MONTHS.includes(key)) return "gacha";
+  return null;
+}
 function pushHash(stateObj, hash){
   try{ history.pushState(stateObj, "", hash); }
   catch(e){ try{ location.hash = hash; }catch(_){} }
@@ -3012,10 +3209,10 @@ function replaceHash(stateObj, hash){
 }
 /* タブ切り替え（クリック・ハッシュ復元の共通処理）。
    クリック時はURLハッシュも #m=<キー> に差し替える（履歴は増やさない）。 */
-function selectMonth(key, opts){
+function selectTab(key, opts){
   opts = opts || {};
   if(!isTabKey(key)) return;
-  state.month = key;
+  state.tab = key;
   document.querySelectorAll(".month-tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.key===key ? "true":"false"));
   render();
   if(!opts.skipHash) replaceHash(null, "#m="+encodeURIComponent(key));
@@ -3045,7 +3242,7 @@ function buildChips(elId, defs, key, cls){
     box.appendChild(b);
   });
 }
-buildChips("typeChips", [["all","すべて"],["gacha","ガチャ"],["shokugan","食玩"]], "type","");
+buildChips("typeChips", [["all","すべて"],["gacha","ガチャ"],["shokugan","食玩"],["prize","プライズ"],["kuji","一番くじ"]], "type","");
 buildChips("genreChips", GENRES, "genre","genre");
 
 $("searchInput").addEventListener("input", e=>{ state.q = e.target.value.trim(); render(); });
@@ -3083,7 +3280,8 @@ function imgHTML(p, alt, mode){
   return '<div class="spr spr-detail" style="aspect-ratio:'+w+'/'+h+'"><img src="'+src+'" alt="'+alt+'" style="'+st+'"></div>';
 }
 function badgeHTML(p, showAdded){
-  let h = '<span class="badge '+(p.t==="gacha"?"type-gacha":"type-shokugan")+'">'+(p.t==="gacha"?"ガチャ":"食玩")+'</span>';
+  const tb = TYPE_BADGE[p.t] || TYPE_BADGE.gacha;
+  let h = '<span class="badge '+tb[0]+'">'+tb[1]+'</span>';
   if(p.b==="再販") h += '<span class="badge re">再販</span>';
   if(p.b==="復刻") h += '<span class="badge fukko">復刻</span>';
   if(p.u) h += '<span class="badge unconf">公式未確認</span>';
@@ -3098,11 +3296,12 @@ function cardEl(p, idx){
   const imgPart = p.img
     ? imgHTML(p, p.n, "card")
     : '<div class="noimg">'+NOIMG_SVG+'<span>画像準備中</span></div>';
-  const inNew = state.month===NEW_KEY;
-  /* 検索中は全期間から結果が出るので、新着タブと同じく
+  const inNew = state.tab===NEW_KEY;
+  /* 検索中は全ジャンル横断で結果が出るので、新着タブと同じく
      「◯年◯月発売」を付けて発売月が分かるようにする。
-     過去作（m:"past"）は d に元の発売年月が入っているので付けない */
-  const showMonth = (inNew || !!state.q) && /^\d{4}-\d{2}$/.test(p.m);
+     過去作（m:"past"）は d に元の発売年月が入っているので付けない。
+     プライズ・一番くじは d 自体に年月日まで入っているので付けない */
+  const showMonth = (inNew || !!state.q) && /^\d{4}-\d{2}$/.test(p.m) && !/\d{4}年/.test(p.d);
   let dateText = p.d;
   if(showMonth){
     const mo = String(Number(p.m.split("-")[1]));
@@ -3122,46 +3321,97 @@ function cardEl(p, idx){
 }
 
 /* ---- render ---- */
-function filtered(){
+/* 絞り込み（種類・ジャンル・メーカー・検索語）を [商品, 位置] リストへ適用する */
+function applyFilters(list){
   const q = state.q;
-  /* 検索欄に文字が入っている間は、選択中のタブ（月・新着・人気の過去作）に
-     関係なく全商品から検索する。検索をクリアすると元のタブ表示に戻る。
-     区分・ジャンル・メーカーの絞り込みは検索中も全商品に対して効く。 */
-  const base = q
-    ? PRODUCTS.map((p,i)=>[p,i])
-    : state.month===NEW_KEY
-    ? newList()
-    : state.month===PAST_KEY
-    ? pastList()
-    : PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>p.m===state.month);
-  const list = base.filter(([p])=>{
+  return list.filter(([p])=>{
     if(state.type!=="all" && p.t!==state.type) return false;
     if(state.genre!=="all" && p.g!==state.genre) return false;
     if(state.maker!=="all" && p.mk!==state.maker) return false;
     if(q && !(p.n.includes(q) || (p.lu&&p.lu.includes(q)) || p.md.includes(q))) return false;
     return true;
   });
-  /* 画像がある商品を先に、ない商品を後に並べる（全タブ共通）。
-     Array.prototype.sort は安定ソートなので、同グループ内の並び順
-     （月タブ＝従来順／新着＝追加日が新しい順／過去作＝従来順）は保たれる。
-     描画のたびに img の有無で判定するため、後から画像が付いた商品は
-     自動的に上のグループへ移る。 */
-  list.sort((a,b)=> (b[0].img?1:0) - (a[0].img?1:0));
-  return list;
+}
+/* 発売時期の早い順に並べるためのキー（発売月の中での目安日）。
+   「◯月◯日」→その日付、「第N週」→その週の初め、「上旬/中旬/下旬」→1/11/21日、
+   「月末」→28日、読み取れないものは15日（中旬）扱い。 */
+function releaseKey(p){
+  const d = p.d || "";
+  let m;
+  if(m = d.match(/(\d{1,2})月\s*(\d{1,2})日/)) return Number(m[2]);
+  if(m = d.match(/第(\d+)週/)) return (Number(m[1])-1)*7+1;
+  if(d.indexOf("上旬")>=0) return 1;
+  if(d.indexOf("中旬")>=0) return 11;
+  if(d.indexOf("下旬")>=0) return 21;
+  if(d.indexOf("月末")>=0) return 28;
+  return 15;
+}
+/* 表示セクションの組み立て。
+   検索中: 全ジャンル横断のフラットな結果（従来仕様。画像あり→なし優先）。
+   新着タブ: 追加日が新しい順のフラットなリスト（従来仕様。画像あり→なし優先）。
+   ジャンルタブ: 発売月ごとの見出しグループ（月は昇順）。グループ内は
+   発売時期の早い順に並べ、同タイミングでは画像あり→なし優先を維持する。
+   ガチャタブの末尾には「人気の過去作」セクションが付く。 */
+function sections(){
+  if(state.q){
+    const list = applyFilters(PRODUCTS.map((p,i)=>[p,i]));
+    list.sort((a,b)=> (b[0].img?1:0) - (a[0].img?1:0));
+    return [{ key:"search", label:"", items:list }];
+  }
+  if(state.tab===NEW_KEY){
+    const list = applyFilters(newList());
+    list.sort((a,b)=> (b[0].img?1:0) - (a[0].img?1:0));
+    return [{ key:"new", label:"", items:list }];
+  }
+  const t = state.tab;
+  const list = applyFilters(PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>!p.past && p.t===t));
+  const byMonth = new Map();
+  list.forEach(item=>{
+    if(!byMonth.has(item[0].m)) byMonth.set(item[0].m, []);
+    byMonth.get(item[0].m).push(item);
+  });
+  const out = [...byMonth.keys()].sort().map(m=>{
+    const items = byMonth.get(m);
+    items.sort((a,b)=> (releaseKey(a[0])-releaseKey(b[0])) || ((b[0].img?1:0)-(a[0].img?1:0)) || (a[1]-b[1]));
+    return { key:"m-"+m, label:monthLabel(m)+(t==="prize" ? " 入荷" : " 発売"), items:items };
+  });
+  if(t==="gacha"){
+    const past = applyFilters(pastList());
+    past.sort((a,b)=> (b[0].img?1:0) - (a[0].img?1:0));
+    if(past.length) out.push({ key:"past", label:"人気の過去作", items:past, past:true });
+  }
+  return out;
 }
 function render(){
-  const list = filtered();
+  const secs = sections();
+  const total = secs.reduce((n,s)=>n+s.items.length, 0);
   $("resultCount").textContent = state.q
-    ? "「"+state.q+"」の検索結果（全期間）　"+list.length+"件"
-    : (state.month===NEW_KEY ? "新着" : state.month===PAST_KEY ? "人気の過去作" : monthLabel(state.month))+"　"+list.length+"件";
+    ? "「"+state.q+"」の検索結果（全ジャンル）　"+total+"件"
+    : TAB_LABEL[state.tab]+"　"+total+"件";
   grid.textContent="";
-  if(!list.length){
+  if(!total){
     const d=document.createElement("div"); d.className="empty-msg";
     d.textContent="条件に合う商品が見つかりませんでした。絞り込みを変えてみてください。";
     grid.appendChild(d); return;
   }
   const frag=document.createDocumentFragment();
-  list.forEach(([p,i])=>frag.appendChild(cardEl(p,i)));
+  secs.forEach(sec=>{
+    if(sec.label){
+      const h=document.createElement("div");
+      h.className="group-head"+(sec.past ? " past-head" : "");
+      h.textContent = sec.label;
+      const c=document.createElement("span"); c.className="gcnt"; c.textContent=sec.items.length+"件";
+      h.appendChild(c);
+      frag.appendChild(h);
+      if(sec.past){
+        const note=document.createElement("div");
+        note.className="past-note";
+        note.textContent="過去に発売された人気作です。価格は発売当時の価格（当時価格）で、現在の通販価格とは異なります。";
+        frag.appendChild(note);
+      }
+    }
+    sec.items.forEach(([p,i])=>frag.appendChild(cardEl(p,i)));
+  });
   grid.appendChild(frag);
 }
 
@@ -3224,7 +3474,7 @@ function openDetail(idx, opts){
         : '<div class="noimg">'+NOIMG_SVG+'<span>'+(p.past ? "画像準備中" : "画像準備中（メーカー公式画像が公開され次第、差し替えます）")+'</span></div>')+'</div>'+
       (p.img ? '<div class="img-credit">画像：'+p.md+' 公式より'+(p.ri?'（再販商品のため初回発売時の公式画像です。再販分とデザインが異なる場合があります）':'')+'</div>' : '')+
       '<div class="spec-box">'+
-        specItem("発売時期", p.d)+
+        specItem(p.t==="prize" ? "入荷時期" : "発売時期", p.d)+
         specItem(p.past ? "当時価格" : "価格", priceLabel(p)+(p.p!=null?"（税込）":""))+
         specItem("種類数", kindLabel(p))+
         specItem("メーカー", p.md)+
@@ -3286,7 +3536,7 @@ function closeDetail(){
     try{ history.back(); return; }catch(e){}
   }
   closeDetailUI();
-  replaceHash(null, "#m="+encodeURIComponent(state.month));
+  replaceHash(null, "#m="+encodeURIComponent(state.tab));
 }
 overlay.addEventListener("click", e=>{ if(e.target===overlay) closeDetail(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDetail(); });
@@ -3299,7 +3549,8 @@ window.addEventListener("popstate", ()=>{
     return;
   }
   closeDetailUI();
-  if(h.m && isTabKey(h.m) && h.m!==state.month) selectMonth(h.m, {skipHash:true});
+  const tk = h.m ? resolveTabKey(h.m) : null;
+  if(tk && tk!==state.tab) selectTab(tk, {skipHash:true});
 });
 
 render();
@@ -3313,13 +3564,13 @@ let visitorTouched = false;
 ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>
   window.addEventListener(ev, ()=>{ visitorTouched = true; }, {passive:true}));
 function applyDeepLink(h){
-  if(h.m && isTabKey(h.m) && h.m!==state.month) selectMonth(h.m, {skipHash:true});
+  const tk = h.m ? resolveTabKey(h.m) : null;
+  if(tk && tk!==state.tab) selectTab(tk, {skipHash:true});
   if(h.p && PID_TO_IDX.has(h.p)){
     const idx = PID_TO_IDX.get(h.p);
     if(currentDetailIdx === idx) return true;
     const p = PRODUCTS[idx];
-    if(p.past) selectMonth(PAST_KEY, {skipHash:true});
-    else if(MONTHS.includes(p.m)) selectMonth(p.m, {skipHash:true});
+    selectTab(p.past ? "gacha" : (isTabKey(p.t) ? p.t : NEW_KEY), {skipHash:true});
     openDetail(idx, {fromHistory:true});
     return true;
   }
