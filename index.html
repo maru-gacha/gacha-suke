@@ -64,7 +64,7 @@ input,select{font-family:inherit}
   border-bottom:3px dotted var(--accent);
   padding:18px 16px 14px;
 }
-.site-head-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.site-head-inner{max-width:1680px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .site-head-inner>div{flex:1;min-width:0}
 .logo-mark{flex:0 0 auto;width:52px;height:52px}
 .site-title{font-size:clamp(20px,5.4vw,30px);font-weight:800;letter-spacing:.02em;line-height:1.25}
@@ -76,11 +76,11 @@ input,select{font-family:inherit}
 .site-stats .stat-updated{color:var(--ink-soft);font-weight:600}
 @media (prefers-color-scheme: dark){.site-stats{background:var(--beige)}}
 
-.wrap{max-width:1440px;margin:0 auto;padding:0 8px 56px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 6px 56px}
 
 /* ---------- month tabs ---------- */
 .month-tabs{
-  display:flex;gap:8px;flex-wrap:nowrap;margin:18px -8px 4px;padding:2px 8px 8px;
+  display:flex;gap:8px;flex-wrap:nowrap;margin:18px -6px 4px;padding:2px 6px 8px;
   overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
 }
 .month-tabs::-webkit-scrollbar{height:5px}
@@ -92,6 +92,25 @@ input,select{font-family:inherit}
 }
 .month-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .month-tab .cnt{font-size:12px;opacity:.85;margin-left:4px}
+
+/* ---------- month subtabs（ジャンルタブ内の発売月切り替え） ---------- */
+.sub-tabs{
+  display:flex;gap:7px;flex-wrap:nowrap;margin:0 -6px 2px;padding:2px 6px 6px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.sub-tabs::-webkit-scrollbar{height:5px}
+.sub-tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.sub-tabs[hidden]{display:none}
+.sub-tab{
+  flex:0 0 auto;white-space:nowrap;
+  border:2px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;min-height:38px;
+}
+.sub-tab[aria-selected="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.sub-tab .cnt{font-size:11px;opacity:.85;margin-left:4px}
+.sub-tab.past-tab{border-color:#c9a86a;color:#9a7b4f}
+.sub-tab.past-tab[aria-selected="true"]{background:#b08d4f;border-color:#b08d4f;color:#fff}
+@media (prefers-color-scheme: dark){.sub-tab.past-tab{color:#d9bc7f}}
 
 /* ---------- controls ---------- */
 .controls{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px}
@@ -121,9 +140,9 @@ input,select{font-family:inherit}
 .result-note{font-size:11.5px;color:var(--ink-soft)}
 
 /* ---------- grid / cards ---------- */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:12px}}
-@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr);gap:12px}}
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
   box-shadow:var(--shadow);text-align:left;padding:0;width:100%;display:flex;flex-direction:column;
@@ -244,7 +263,7 @@ input,select{font-family:inherit}
 .related-grid .card-name{font-size:12px;-webkit-line-clamp:2}
 .related-grid .card-body{padding:8px 9px 9px}
 .related-grid .card-meta{font-size:11px}
-footer{max-width:1440px;margin:0 auto;padding:0 16px 34px;color:var(--ink-soft);font-size:12px}
+footer{max-width:1680px;margin:0 auto;padding:0 16px 34px;color:var(--ink-soft);font-size:12px}
 footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;flex-direction:column;gap:3px}
 </style>
 </head>
@@ -270,6 +289,7 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
 
 <div class="wrap">
   <nav class="month-tabs" id="monthTabs" aria-label="ジャンル"></nav>
+  <nav class="sub-tabs" id="subTabs" aria-label="発売月" hidden></nav>
 
   <div class="controls">
     <div class="search-row">
@@ -3056,9 +3076,58 @@ const PAST_KEY = "past";
 function pastList(){
   return PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>p.past);
 }
+/* ---- ジャンルタブ内の月サブタブ ----
+   サブタブは、そのジャンルに存在する発売月（過去作を除く）を昇順に
+   並べたもの。ジャンルタブを開いたときの初期表示は「直近の月」
+   （今日以降で最も近い発売月。無ければ最新の月）。
+   ガチャタブではサブタブ列の末尾に「人気の過去作」が付く。 */
+function genreMonths(t){
+  const set = new Set();
+  PRODUCTS.forEach(p=>{ if(!p.past && p.t===t && /^\d{4}-\d{2}$/.test(p.m)) set.add(p.m); });
+  return [...set].sort();
+}
+function defaultSubMonth(t){
+  const ms = genreMonths(t);
+  if(!ms.length) return null;
+  const now = new Date();
+  const cur = now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+  return ms.find(m=>m>=cur) || ms[ms.length-1];
+}
+function monthCount(t, m){
+  return PRODUCTS.filter(p=>!p.past && p.t===t && p.m===m).length;
+}
+function renderSubTabs(){
+  const nav = $("subTabs");
+  if(!nav) return;
+  nav.textContent = "";
+  const show = !state.q && state.tab!==NEW_KEY && TAB_DEFS.some(([k])=>k===state.tab);
+  nav.hidden = !show;
+  if(!show) return;
+  const t = state.tab;
+  const cur = state.sub || defaultSubMonth(t);
+  genreMonths(t).forEach(m=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sub-tab"; b.dataset.key = m;
+    b.setAttribute("aria-selected", cur===m ? "true":"false");
+    b.textContent = monthLabel(m);
+    const s = document.createElement("span"); s.className = "cnt"; s.textContent = monthCount(t, m)+"件"; b.appendChild(s);
+    b.addEventListener("click", ()=>{ state.sub = m; render(); });
+    nav.appendChild(b);
+  });
+  if(t==="gacha"){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sub-tab past-tab"; b.dataset.key = PAST_KEY;
+    b.setAttribute("aria-selected", state.sub===PAST_KEY ? "true":"false");
+    b.textContent = "人気の過去作";
+    const s = document.createElement("span"); s.className = "cnt"; s.textContent = pastList().length+"件"; b.appendChild(s);
+    b.addEventListener("click", ()=>{ state.sub = PAST_KEY; render(); });
+    nav.appendChild(b);
+  }
+}
 /* ---- メインタブ（ジャンル別） ----
    先頭は「新着」、続いて ガチャ／食玩／プライズ／一番くじ のジャンルタブ。
-   ジャンルタブ内は発売月ごとの見出しでグループ化して表示する。 */
+   ジャンルタブ内には発売月ごとのサブタブがあり、選んだ月の商品だけを
+   表示する（見出しグループ表示はしない）。 */
 const TAB_DEFS = [[NEW_KEY,"新着"],["gacha","ガチャ"],["shokugan","食玩"],["prize","プライズ"],["kuji","一番くじ"]];
 const TAB_LABEL = Object.fromEntries(TAB_DEFS);
 const TYPE_BADGE = {
@@ -3068,7 +3137,7 @@ const TYPE_BADGE = {
 const priceLabel = p => p.t==="prize" ? "プライズ景品（非売品）" : p.p==null ? "価格未確認" : p.p.toLocaleString("ja-JP")+"円";
 const kindLabel  = p => p.k ? p.k : "種類数 未確認";
 
-const state = { tab: NEW_KEY, type:"all", genre:"all", maker:"all", q:"" };
+const state = { tab: NEW_KEY, sub: null, type:"all", genre:"all", maker:"all", q:"" };
 
 const $ = id => document.getElementById(id);
 const grid = $("grid"), overlay = $("overlay"), sheet = $("sheet");
@@ -3213,6 +3282,8 @@ function selectTab(key, opts){
   opts = opts || {};
   if(!isTabKey(key)) return;
   state.tab = key;
+  /* ジャンルタブを開いたら、月サブタブは「直近の月」を初期表示にする */
+  state.sub = (key===NEW_KEY) ? null : defaultSubMonth(key);
   document.querySelectorAll(".month-tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.key===key ? "true":"false"));
   render();
   if(!opts.skipHash) replaceHash(null, "#m="+encodeURIComponent(key));
@@ -3349,9 +3420,10 @@ function releaseKey(p){
 /* 表示セクションの組み立て。
    検索中: 全ジャンル横断のフラットな結果（従来仕様。画像あり→なし優先）。
    新着タブ: 追加日が新しい順のフラットなリスト（従来仕様。画像あり→なし優先）。
-   ジャンルタブ: 発売月ごとの見出しグループ（月は昇順）。グループ内は
-   発売時期の早い順に並べ、同タイミングでは画像あり→なし優先を維持する。
-   ガチャタブの末尾には「人気の過去作」セクションが付く。 */
+   ジャンルタブ: 月サブタブで選ばれた発売月の商品だけを表示する
+   （見出しグループ表示はしない）。月内は発売時期の早い順に並べ、
+   同タイミングでは画像あり→なし優先を維持する。
+   ガチャタブの「人気の過去作」サブタブでは過去作リストを表示する。 */
 function sections(){
   if(state.q){
     const list = applyFilters(PRODUCTS.map((p,i)=>[p,i]));
@@ -3364,30 +3436,32 @@ function sections(){
     return [{ key:"new", label:"", items:list }];
   }
   const t = state.tab;
-  const list = applyFilters(PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>!p.past && p.t===t));
-  const byMonth = new Map();
-  list.forEach(item=>{
-    if(!byMonth.has(item[0].m)) byMonth.set(item[0].m, []);
-    byMonth.get(item[0].m).push(item);
-  });
-  const out = [...byMonth.keys()].sort().map(m=>{
-    const items = byMonth.get(m);
-    items.sort((a,b)=> (releaseKey(a[0])-releaseKey(b[0])) || ((b[0].img?1:0)-(a[0].img?1:0)) || (a[1]-b[1]));
-    return { key:"m-"+m, label:monthLabel(m)+(t==="prize" ? " 入荷" : " 発売"), items:items };
-  });
-  if(t==="gacha"){
+  if(t==="gacha" && state.sub===PAST_KEY){
     const past = applyFilters(pastList());
     past.sort((a,b)=> (b[0].img?1:0) - (a[0].img?1:0));
-    if(past.length) out.push({ key:"past", label:"人気の過去作", items:past, past:true });
+    return [{ key:"past", label:"", items:past, past:true }];
   }
-  return out;
+  const m = state.sub || defaultSubMonth(t);
+  const list = applyFilters(PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>!p.past && p.t===t && p.m===m));
+  list.sort((a,b)=> (releaseKey(a[0])-releaseKey(b[0])) || ((b[0].img?1:0)-(a[0].img?1:0)) || (a[1]-b[1]));
+  return [{ key:"m-"+m, label:"", items:list }];
 }
 function render(){
+  renderSubTabs();
   const secs = sections();
   const total = secs.reduce((n,s)=>n+s.items.length, 0);
-  $("resultCount").textContent = state.q
-    ? "「"+state.q+"」の検索結果（全ジャンル）　"+total+"件"
-    : TAB_LABEL[state.tab]+"　"+total+"件";
+  let countText;
+  if(state.q){
+    countText = "「"+state.q+"」の検索結果（全ジャンル）　"+total+"件";
+  } else if(state.tab===NEW_KEY){
+    countText = TAB_LABEL[state.tab]+"　"+total+"件";
+  } else if(state.sub===PAST_KEY){
+    countText = TAB_LABEL[state.tab]+"　人気の過去作　"+total+"件";
+  } else {
+    const m = state.sub || defaultSubMonth(state.tab);
+    countText = TAB_LABEL[state.tab]+"　"+(m ? monthLabel(m)+(state.tab==="prize" ? " 入荷" : " 発売")+"　" : "")+total+"件";
+  }
+  $("resultCount").textContent = countText;
   grid.textContent="";
   if(!total){
     const d=document.createElement("div"); d.className="empty-msg";
@@ -3403,12 +3477,12 @@ function render(){
       const c=document.createElement("span"); c.className="gcnt"; c.textContent=sec.items.length+"件";
       h.appendChild(c);
       frag.appendChild(h);
-      if(sec.past){
-        const note=document.createElement("div");
-        note.className="past-note";
-        note.textContent="過去に発売された人気作です。価格は発売当時の価格（当時価格）で、現在の通販価格とは異なります。";
-        frag.appendChild(note);
-      }
+    }
+    if(sec.past){
+      const note=document.createElement("div");
+      note.className="past-note";
+      note.textContent="過去に発売された人気作です。価格は発売当時の価格（当時価格）で、現在の通販価格とは異なります。";
+      frag.appendChild(note);
     }
     sec.items.forEach(([p,i])=>frag.appendChild(cardEl(p,i)));
   });
@@ -3456,7 +3530,6 @@ function copyProductLink(idx){
 let currentDetailIdx = -1;
 function openDetail(idx, opts){
   opts = opts || {};
-  if(!opts.fromHistory){ location.href = "p/"+PID_LIST[idx]+".html"; return; }
   const p = PRODUCTS[idx];
   const links = shopLinks(p);
   const related = PRODUCTS.map((r,i)=>[r,i])
@@ -3514,6 +3587,7 @@ function openDetail(idx, opts){
   currentDetailIdx = idx;
   /* 開いた商品をURLハッシュ（#p=<商品ID>）に反映し、シェア可能にする。
      履歴から復元された表示（opts.fromHistory）のときは履歴を触らない。 */
+  if(!opts.fromHistory){ location.href = "p/"+PID_LIST[idx]+".html"; return; }
   if(!opts.fromHistory){
     const target = "#p="+PID_LIST[idx];
     if(location.hash === target) replaceHash({gd:PID_LIST[idx]}, target);
