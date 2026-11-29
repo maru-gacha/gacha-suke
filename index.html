@@ -299,7 +299,6 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
       </div>
       <select class="maker-select" id="makerSelect" aria-label="メーカーで絞り込み"></select>
     </div>
-    <div class="chip-row" id="typeChips" role="group" aria-label="種類で絞り込み"></div>
     <div class="chip-row" id="genreChips" role="group" aria-label="ジャンルで絞り込み"></div>
   </div>
 
@@ -3137,7 +3136,7 @@ const TYPE_BADGE = {
 const priceLabel = p => p.t==="prize" ? "プライズ景品（非売品）" : p.p==null ? "価格未確認" : p.p.toLocaleString("ja-JP")+"円";
 const kindLabel  = p => p.k ? p.k : "種類数 未確認";
 
-const state = { tab: NEW_KEY, sub: null, type:"all", genre:"all", maker:"all", q:"" };
+const state = { tab: NEW_KEY, sub: null, genre:"all", maker:"all", q:"" };
 
 const $ = id => document.getElementById(id);
 const grid = $("grid"), overlay = $("overlay"), sheet = $("sheet");
@@ -3313,7 +3312,6 @@ function buildChips(elId, defs, key, cls){
     box.appendChild(b);
   });
 }
-buildChips("typeChips", [["all","すべて"],["gacha","ガチャ"],["shokugan","食玩"],["prize","プライズ"],["kuji","一番くじ"]], "type","");
 buildChips("genreChips", GENRES, "genre","genre");
 
 $("searchInput").addEventListener("input", e=>{ state.q = e.target.value.trim(); render(); });
@@ -3392,11 +3390,10 @@ function cardEl(p, idx){
 }
 
 /* ---- render ---- */
-/* 絞り込み（種類・ジャンル・メーカー・検索語）を [商品, 位置] リストへ適用する */
+/* 絞り込み（ジャンル・メーカー・検索語）を [商品, 位置] リストへ適用する */
 function applyFilters(list){
   const q = state.q;
   return list.filter(([p])=>{
-    if(state.type!=="all" && p.t!==state.type) return false;
     if(state.genre!=="all" && p.g!==state.genre) return false;
     if(state.maker!=="all" && p.mk!==state.maker) return false;
     if(q && !(p.n.includes(q) || (p.lu&&p.lu.includes(q)) || p.md.includes(q))) return false;
