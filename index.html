@@ -295,6 +295,7 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="商品詳細">
   <div class="sheet" id="sheet"></div>
 </div>
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
 <script>
 /* ============================================================
@@ -312,9 +313,9 @@ footer .f-note{border-top:2px dotted var(--line);padding-top:14px;display:flex;f
 /* 最終更新日時（ISO形式・JST）。データを編集・追加したら必ずこの値を
    その編集日時に差し替えること。ヘッダーの「最終更新」表示と
    フッターの日付は、この値から自動で表示される。 */
-const UPDATED_AT = "2026-11-28T14:41:00+09:00";
+const UPDATED_AT = "2026-11-29T10:22:00+09:00";
 /* スプライトシートの寸法と、画像ファイル名→[シート番号,x,y,幅,高さ] の対応表（自動生成） */
-const SHEETS = [[2560,2560],[2560,2560],[2560,2560],[2560,2521],[2560,2560],[2560,2303],[2560,2524],[2560,2560],[2560,2560],[2560,2396],[2560,2550],[2560,2551],[2560,2410],[2560,2560],[2478,2560],[2560,2176],[2515,2560],[2560,2549],[2518,2560],[2505,2560],[2560,2110],[2560,2015],[2560,2125],[2560,2054],[2536,2560],[2560,2316],[2560,2512],[2560,2427],[2560,503],[2560,1280],[2560,1280],[2560,2560],[2560,2560],[2560,2560],[2560,2560],[2560,640],[2560,2560]];
+const SHEETS = [[2560, 2560], [2560, 2560], [2560, 2560], [2560, 2521], [2560, 2560], [2560, 2303], [2560, 2524], [2560, 2560], [2560, 2560], [2560, 2396], [2560, 2550], [2560, 2551], [2560, 2410], [2560, 2560], [2478, 2560], [2560, 2176], [2515, 2560], [2560, 2549], [2518, 2560], [2505, 2560], [2560, 2110], [2560, 2015], [2560, 2125], [2560, 2054], [2536, 2560], [2560, 2316], [2560, 2512], [2560, 2427], [2560, 503], [2560, 1280], [2560, 1280], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 640], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560], [2560, 2560]];
 const SPRITES = {
 "ag-bm-horimatsu-mejirushi.jpg":[19,1956,1388,549,549],
 "ag-bm-jagzz-cankurenbo.jpg":[19,0,2011,549,549],
@@ -1245,7 +1246,166 @@ const SPRITES = {
 "bg-gundam-mse31-special.jpg":[36,640,1280,640,640],
 "tta-love-zou.jpg":[36,1280,1280,640,640],
 "bushi-yeastken-pan-kago-figure.jpg":[36,1920,1280,640,640],
-"kitan-putitto-sanrio-suizokukan1.jpg":[36,0,1920,538,640]
+"kitan-putitto-sanrio-suizokukan1.jpg":[36,0,1920,538,640],
+"bg-tamagotchi-clear-rubber-coaster.jpg":[37, 0, 0, 640, 640],
+"bg-precure-mejirushi2.jpg":[37, 640, 0, 640, 640],
+"bg-precure-diecast-charm5.jpg":[37, 1280, 0, 640, 640],
+"bg-hg-legend-rider6.jpg":[37, 1920, 0, 640, 640],
+"bg-minecraft-plush-mascot.jpg":[37, 0, 640, 640, 640],
+"bg-zett-baseball-glove.jpg":[37, 640, 640, 640, 640],
+"bg-onepiece-wanpinomi-1st.jpg":[37, 1280, 640, 640, 640],
+"bg-onepiece-wanpinomi-2nd.jpg":[37, 1920, 640, 640, 640],
+"bg-nissan-gtr-collectable-key.jpg":[37, 0, 1280, 640, 640],
+"bg-kapibarasan-mejirushi.jpg":[37, 640, 1280, 640, 640],
+"bg-takahatamasao-mokubori-figure.jpg":[37, 1280, 1280, 640, 640],
+"bg-tamagotchi-acrylic-slide-mirror30th.jpg":[37, 1920, 1280, 640, 640],
+"bg-sanx-universe-nail-seal.jpg":[37, 0, 1920, 640, 640],
+"bg-pobotto-nendo-zukan-mejirushi.jpg":[37, 640, 1920, 640, 640],
+"bg-ojamajo-doremi-mejirushi-polontap1.jpg":[37, 1280, 1920, 640, 640],
+"bg-powerpuff-girls-mejirushi3.jpg":[37, 1920, 1920, 640, 640],
+"bg-gremlins-plush-mascot.jpg":[38, 0, 0, 640, 640],
+"bg-anpanman-kururin-face.jpg":[38, 640, 0, 640, 640],
+"bg-doraemon-bakery-charm.jpg":[38, 1280, 0, 640, 640],
+"bg-aespa-pukutto-ring.jpg":[38, 1920, 0, 640, 640],
+"bg-jewelpet-kirakira-mirror.jpg":[38, 0, 640, 640, 640],
+"bg-ouran-host-club-tsumande.jpg":[38, 640, 640, 640, 640],
+"bg-gundam-seed-freedom-nokkarundesu.jpg":[38, 1280, 640, 640, 640],
+"bg-monchhichi-fuwafuwa-karatomo.jpg":[38, 1920, 640, 640, 640],
+"bg-obungu-capsule-rubber-mascot-oden.jpg":[38, 0, 1280, 640, 640],
+"bg-jojo-mouse-sheet.jpg":[38, 640, 1280, 640, 640],
+"bg-gintama-mejirushi3.jpg":[38, 1280, 1280, 640, 640],
+"bg-starwars-bottlecap-mandalorian-grogu.jpg":[38, 1920, 1280, 640, 640],
+"bg-idolish7-fuwafuwa-nui-badge1.jpg":[38, 0, 1920, 640, 640],
+"bg-tongari-boushi-atelier-mejirushi.jpg":[38, 640, 1920, 640, 640],
+"bg-lil-ala-mode-swing-angel-devil.jpg":[38, 1280, 1920, 640, 640],
+"bg-machibouke-fuyu-no-baai-2.jpg":[38, 1920, 1920, 640, 640],
+"bg-project-red-machibouke.jpg":[39, 0, 0, 640, 640],
+"bg-tirolchoco-mejirushi2.jpg":[39, 640, 0, 640, 640],
+"bg-sanrio-yumemiru-angel-swing2.jpg":[39, 1280, 0, 640, 640],
+"bg-tamagotchi-colorful-multi-charm.jpg":[39, 1920, 0, 640, 640],
+"bg-morizo-kikkoro-mejirushi.jpg":[39, 0, 640, 640, 640],
+"bg-yokai-watch-miniature-package.jpg":[39, 640, 640, 640, 640],
+"bg-peanuts-mejirushi-funny.jpg":[39, 1280, 640, 640, 640],
+"bg-shinchan-miniature-package2.jpg":[39, 1920, 640, 640, 640],
+"bg-gundam-robot-damashii-miniature.jpg":[39, 0, 1280, 640, 640],
+"bg-keroro-chibikero-mejirushi.jpg":[39, 640, 1280, 640, 640],
+"bg-ocha-inu-neko-mejirushi.jpg":[39, 1280, 1280, 640, 640],
+"bg-haikyu-mejirushi-animal1.jpg":[39, 1920, 1280, 640, 640],
+"bg-no-more-eiga-dorobo-mejirushi.jpg":[39, 0, 1920, 640, 640],
+"bg-disney-nakayoshi-pair-swing3.jpg":[39, 640, 1920, 640, 640],
+"bg-akamikarubi-tabesugimashite.jpg":[39, 1280, 1920, 640, 640],
+"bg-nikke-machibouke.jpg":[39, 1920, 1920, 640, 640],
+"bg-hatsune-miku-mejirushi.jpg":[40, 0, 0, 640, 640],
+"bg-tom-and-jerry-hamburger-mascot.jpg":[40, 640, 0, 640, 640],
+"bg-pixar-tezukuri-oyatsu-shibori-cookie.jpg":[40, 1280, 0, 640, 640],
+"bg-conan-gyukotto2.jpg":[40, 1920, 0, 640, 640],
+"bg-capsule-torso-disney-miniature-package.jpg":[40, 0, 640, 640, 640],
+"bg-made-in-abyss-mejirushi.jpg":[40, 640, 640, 640, 640],
+"bg-chainsawman-reze-machibouke.jpg":[40, 1280, 640, 640, 640],
+"bg-sutopuri-mejirushi.jpg":[40, 1920, 640, 640, 640],
+"bg-remember-me-swing-mascot.jpg":[40, 0, 1280, 640, 640],
+"bg-disney-yukidaruma-fuwafuwa-mejirushi.jpg":[40, 640, 1280, 640, 640],
+"bg-sanrio-yukidaruma-fuwafuwa-mejirushi.jpg":[40, 1280, 1280, 640, 640],
+"bg-nandemo-ikimono-fuwafuwa-mejirushi.jpg":[40, 1920, 1280, 640, 640],
+"bg-machibouke-diner.jpg":[40, 0, 1920, 640, 640],
+"bg-konnako-irukana-photo-frame.jpg":[40, 640, 1920, 640, 640],
+"bg-sassy-mejirushi2.jpg":[40, 1280, 1920, 640, 640],
+"bg-shinchan-machibouke8-ankoku-tamatama.jpg":[40, 1920, 1920, 640, 640],
+"bg-shinchan-karatomo-mascot.jpg":[41, 0, 0, 640, 640],
+"bg-hololive-mofushippo-mascot.jpg":[41, 640, 0, 640, 640],
+"bg-ultraman-kaiju-poncho-mejirushi.jpg":[41, 1280, 0, 640, 640],
+"bg-sugarbunnies-clear-rubber-coaster.jpg":[41, 1920, 0, 640, 640],
+"bg-mezzo-piano-goods-collection.jpg":[41, 0, 640, 640, 640],
+"bg-kingdom-comics-charm.jpg":[41, 640, 640, 640, 640],
+"bg-kingdom-poster-collection.jpg":[41, 1280, 640, 640, 640],
+"bg-mame-gashabon-inuyasha.jpg":[41, 1920, 640, 640, 640],
+"bg-maruko-shinchan-rubber-mascot.jpg":[41, 0, 1280, 640, 640],
+"bg-godzilla-movie-clearfile.jpg":[41, 640, 1280, 640, 640],
+"bg-konchu-kokkaku-hyohon.jpg":[41, 1280, 1280, 640, 640],
+"bg-harry-potter-wand-display.jpg":[41, 1920, 1280, 640, 640],
+"bg-kirarin-revolution-tsumande.jpg":[41, 0, 1920, 640, 640],
+"bg-okotta-onepiece-wanchan2.jpg":[41, 640, 1920, 640, 640],
+"bg-minecraft-miniature-package-charm.jpg":[41, 1280, 1920, 640, 640],
+"bg-pachinko-damashii-sanyo.jpg":[41, 1920, 1920, 640, 640],
+"bg-hot-wheels-miniature-package-charm.jpg":[42, 0, 0, 640, 640],
+"bg-jr-hataraku-densha-multicharm.jpg":[42, 640, 0, 640, 640],
+"bg-kumadomo-figure-collection.jpg":[42, 1280, 0, 640, 640],
+"bg-sanrio-sugar-and-spice.jpg":[42, 1920, 0, 640, 640],
+"bg-mooney-the-ghost-figure.jpg":[42, 0, 640, 640, 640],
+"bg-digimon-adventure-mejirushi3.jpg":[42, 640, 640, 640, 640],
+"bg-marvel-spiderman-mejirushi.jpg":[42, 1280, 640, 640, 640],
+"bg-carebears-colorful-multicharm.jpg":[42, 1920, 640, 640, 640],
+"bg-crows-worst-capsule-figure.jpg":[42, 0, 1280, 640, 640],
+"bg-nobinobi-bonyaru-nekochan.jpg":[42, 640, 1280, 640, 640],
+"bg-sirocara-mejirushi.jpg":[42, 1280, 1280, 640, 640],
+"bg-pokemon-okkina-otsukisama-light3.jpg":[42, 1920, 1280, 640, 640],
+"bg-pokemon-swing-type-water.jpg":[42, 0, 1920, 640, 640],
+"bg-narumiya-characters-mejirushi2.jpg":[42, 640, 1920, 640, 640],
+"bg-marvel-korechara-mejirushi.jpg":[42, 1280, 1920, 640, 640],
+"bg-haikyu-nemurasetai3.jpg":[42, 1920, 1920, 640, 640],
+"bg-pon-de-couleur-chiikawa-multicolor-powder.jpg":[43, 0, 0, 640, 640],
+"bg-kamen-rider-mais-gp-eggs03.jpg":[43, 640, 0, 640, 640],
+"bg-pikumin-mejirushi2.jpg":[43, 1280, 0, 640, 640],
+"bg-tamagotchi-jumbo-seal2.jpg":[43, 1920, 0, 640, 640],
+"bg-keroro-tsumande.jpg":[43, 0, 640, 640, 640],
+"bg-peter-rabbit-mejirushi.jpg":[43, 640, 640, 640, 640],
+"bg-kitaro-mejirushi.jpg":[43, 1280, 640, 640, 640],
+"bg-powerpuff-blister-charm.jpg":[43, 1920, 640, 640, 640],
+"bg-miniteen-pukkuri-mejirushi.jpg":[43, 0, 1280, 640, 640],
+"bg-nameko-nuigurumi-mascot.jpg":[43, 640, 1280, 640, 640],
+"bg-minecraft-keyboard-charm.jpg":[43, 1280, 1280, 640, 640],
+"bg-puchikyua-mejirushi-heart.jpg":[43, 1920, 1280, 640, 640],
+"bg-sanrio-jelly-deco-band.jpg":[43, 0, 1920, 640, 640],
+"bg-kamen-rider-mejirushi-best.jpg":[43, 640, 1920, 640, 640],
+"bg-disney-princess-costume-mejirushi.jpg":[43, 1280, 1920, 640, 640],
+"bg-capserium-dragon-quest.jpg":[43, 1920, 1920, 640, 640],
+"bg-rukapp-miniature-gintama.jpg":[44, 0, 0, 640, 640],
+"bg-gankochan-miniature-package.jpg":[44, 640, 0, 640, 640],
+"bg-capchara-nyanko-14th-special.jpg":[44, 1280, 0, 640, 640],
+"bg-disney-crystal-mejirushi.jpg":[44, 1920, 0, 640, 640],
+"bg-poppy-playtime-mejirushi.jpg":[44, 0, 640, 640, 640],
+"bg-galileo-book-charm.jpg":[44, 640, 640, 640, 640],
+"bg-tsumetogi-nyanko.jpg":[44, 1280, 640, 640, 640],
+"bg-aikatsu-hair-comb.jpg":[44, 1920, 640, 640, 640],
+"bg-teletubbies-colorful-ring-charm.jpg":[44, 0, 1280, 640, 640],
+"bg-beco81-light-mascot.jpg":[44, 640, 1280, 640, 640],
+"bg-nct-wish-tsumande.jpg":[44, 1280, 1280, 640, 640],
+"bg-gundam-mse-gundam-mecha2.jpg":[44, 1920, 1280, 640, 640],
+"bg-sonic-dot-figure-mejirushi.jpg":[44, 0, 1920, 640, 640],
+"bg-ojamajo-mejirushi-porontap2.jpg":[44, 640, 1920, 640, 640],
+"bg-shibanban-mejirushi2.jpg":[44, 1280, 1920, 640, 640],
+"bg-gyakuten-saiban-mascot.jpg":[44, 1920, 1920, 640, 640],
+"bg-josemaru-miniature-package.jpg":[45, 0, 0, 640, 640],
+"bg-ichigo100-comics-charm02.jpg":[45, 640, 0, 640, 640],
+"bg-macrossf-minicd2.jpg":[45, 1280, 0, 640, 640],
+"bg-ccsakura-sakura-mascot.jpg":[45, 1920, 0, 640, 640],
+"bg-disney-holiday-ornament.jpg":[45, 0, 640, 640, 640],
+"bg-sanrio-matcha-figure.jpg":[45, 640, 640, 640, 640],
+"bg-miitsuketa-colorful-multi-charm.jpg":[45, 1280, 640, 640, 640],
+"bg-lovelive-minicd3.jpg":[45, 1920, 640, 640, 640],
+"bg-pigeon-minicharm2.jpg":[45, 0, 1280, 640, 640],
+"bg-mojojojo-mejirushi.jpg":[45, 640, 1280, 640, 640],
+"bg-bokujo-monogatari-swing.jpg":[45, 1280, 1280, 640, 640],
+"bg-hg-gojira-00.jpg":[45, 1920, 1280, 640, 640],
+"bg-ikimono-kuwagata03.jpg":[45, 0, 1920, 640, 640],
+"bg-nyanchu-colorful-multi-charm.jpg":[45, 640, 1920, 640, 640],
+"bg-otome-okaka-fashion-karabiner.jpg":[45, 1280, 1920, 640, 640],
+"bg-frieren-hashtag.jpg":[45, 1920, 1920, 640, 640],
+"bg-contac-colorful-multi-charm.jpg":[46, 0, 0, 640, 640],
+"bg-sanrio-flocky-clip-latekuma.jpg":[46, 640, 0, 640, 640],
+"bg-takopii-mejirushi-happykira.jpg":[46, 1280, 0, 640, 640],
+"bg-yokaiwatch-face-plush.jpg":[46, 1920, 0, 640, 640],
+"bg-pokemon-totebag-pouch12.jpg":[46, 0, 640, 640, 640],
+"bg-hamtaro-swing-specialcolor.jpg":[46, 640, 640, 640, 640],
+"tta-stranger-things-metal-charm.jpg":[46, 1280, 640, 640, 640],
+"tta-defo-growupshow-himawari.jpg":[46, 1920, 640, 640, 640],
+"tta-plarail-keyholder-sp-clear.jpg":[46, 0, 1280, 640, 640],
+"tta-Y905575.jpg":[46, 640, 1280, 640, 640],
+"tta-Y912016.jpg":[46, 1280, 1280, 640, 640],
+"tta-Y911125.jpg":[46, 1920, 1280, 640, 640],
+"kitan-touch-koneko-marker-charm.jpg":[46, 0, 1920, 538, 640],
+"kitan-aitu-mingei.jpg":[46, 538, 1920, 538, 640],
+"kitan-osanpokaeru-fit-houseki.jpg":[46, 1076, 1920, 538, 640]
 };
 const PRODUCTS = [
 /* ---------- 2026年9月・10月（過去分バックフィル第1弾） ---------- */
@@ -2386,7 +2546,168 @@ const PRODUCTS = [
 /* ---------- 2026-11-28 昼更新で追加（11月分） ---------- */
 {n:"LOVE像",m:"2026-11",t:"gacha",g:"other",d:"11月23日週",p:400,k:"全4種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"大仏／半跏思惟像／風神／雷神",c:"仏像たちが指や手でハートを表現するフィギュア。風神と雷神を2体合わせると両手で大きなハートが完成。約4.6〜5.2cm。",img:"tta-love-zou.jpg",b:"",a:"2026-11-28"},
 {n:"PUTITTO サンリオキャラクターズ 水族館１",m:"2026-11",t:"gacha",g:"kawaii",d:"11月下旬",p:500,k:"全5種",mk:"kitanclub",md:"キタンクラブ",lu:"ハローキティ／イルカ、リトルツインスターズ／エイ、ポチャッコ／カワウソ、バッドばつ丸／あざらしの赤ちゃん、シナモロール／クラゲ",c:"サンリオキャラクターズと水族館の生き物の組み合わせがかわいい、コップのフチに飾るフィギュア。約30〜50mm。",img:"kitan-putitto-sanrio-suizokukan1.jpg",b:"",a:"2026-11-28"},
-{n:"いーすとけん。 パンのかご入りフィギュア",m:"2026-11",t:"gacha",g:"chara",d:"11月下旬",p:400,k:"全5種",mk:"bushiroad",md:"ブシロードクリエイティブ",lu:"",c:"パンのわんこ「いーすとけん。」がパンのかごに入ったフィギュアになって登場。",img:"bushi-yeastken-pan-kago-figure.jpg",b:"",a:"2026-11-28"}
+{n:"いーすとけん。 パンのかご入りフィギュア",m:"2026-11",t:"gacha",g:"chara",d:"11月下旬",p:400,k:"全5種",mk:"bushiroad",md:"ブシロードクリエイティブ",lu:"",c:"パンのわんこ「いーすとけん。」がパンのかごに入ったフィギュアになって登場。",img:"bushi-yeastken-pan-kago-figure.jpg",b:"",a:"2026-11-28"},
+/* ---------- 2026-11-29 朝更新で追加（2026年11月分バックフィル160件） ---------- */
+{n:"【フラットガシャポン】たまごっち クリアラバーコースター（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第1週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"クリア素材にたまごっちたちが並ぶコースター。再販で買い逃し組にもチャンス。",img:"bg-tamagotchi-clear-rubber-coaster.jpg",b:"再販",a:"2026-11-29"},
+{n:"プリキュアオールスターズ 変身めじるしアクセサリー２",m:"2026-11",t:"gacha",g:"anime",d:"11月 第1週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"変身アイテムモチーフのめじるし。傘やペットボトルの目印に付けたい。",img:"bg-precure-mejirushi2.jpg",b:"",a:"2026-11-29"},
+{n:"プリキュアオールスターズ 変身ダイキャストチャーム＆パッケージ5",m:"2026-11",t:"gacha",g:"anime",d:"11月 第1週",p:400,k:"全10種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ダイキャストのずっしり感とパッケージ再現が楽しい第5弾。",img:"bg-precure-diecast-charm5.jpg",b:"",a:"2026-11-29"},
+{n:"HG レジェンドライダーvol.6",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第1週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"歴代ライダーを集めるHGシリーズ第6弾。並べて飾りたい。",img:"bg-hg-legend-rider6.jpg",b:"",a:"2026-11-29"},
+{n:"MINECRAFT ぬいぐるみマスコット",m:"2026-11",t:"gacha",g:"game",d:"11月 第1週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"マイクラのキャラがふわふわぬいぐるみに。バッグに付けたいサイズ感。",img:"bg-minecraft-plush-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"ZETT（ゼット） 野球グローブコレクション",m:"2026-11",t:"gacha",g:"other",d:"11月 第1週",p:400,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"野球グローブのミニチュアコレクション。細部まで作り込まれていそうで気になる。",img:"bg-zett-baseball-glove.jpg",b:"",a:"2026-11-29"},
+{n:"From TV animation ONE PIECE ワンピの実 第一海戦（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:500,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ワンピの実の原点、第一海戦が再販。集め始めにもうれしい。",img:"bg-onepiece-wanpinomi-1st.jpg",b:"再販",a:"2026-11-29"},
+{n:"From TV animation ONE PIECE ワンピの実 第二海戦（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:500,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"第二海戦も再販で登場。第一海戦と並べて揃えたい。",img:"bg-onepiece-wanpinomi-2nd.jpg",b:"再販",a:"2026-11-29"},
+{n:"【ガシャポンバンダイオフィシャルショップ限定再販】なりきりオーナーシリーズ - 日産 歴代GT-R コレクタブルキー -（再販）",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第2週",p:500,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"歴代GT-Rのキーがコレクタブルに。車好きに刺さる再販。",img:"bg-nissan-gtr-collectable-key.jpg",b:"再販",a:"2026-11-29"},
+{n:"カピバラさん めじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第2週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"のんびり顔のカピバラさんがめじるしに。再販で再会できる。",img:"bg-kapibarasan-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"【ガシャポンバンダイオフィシャルショップ限定再販】たかはたまさお 木彫り風 FIGURE COLLECTION（再販）",m:"2026-11",t:"gacha",g:"animal",d:"11月 第2週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"木彫りの質感を再現したフィギュアコレクション。再販で手に入れるチャンス。",img:"bg-takahatamasao-mokubori-figure.jpg",b:"再販",a:"2026-11-29"},
+{n:"たまごっち アクリルスライドミラーコレクション 30th anniversary edition（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第2週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"30周年デザインのスライドミラー。実用派のたまごっちグッズ。",img:"bg-tamagotchi-acrylic-slide-mirror30th.jpg",b:"再販",a:"2026-11-29"},
+{n:"【フラットガシャポン】サンエックスユニバース ネイルシール（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第2週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"サンエックスキャラ大集合のネイルシール。指先で推し活ができる。",img:"bg-sanx-universe-nail-seal.jpg",b:"再販",a:"2026-11-29"},
+{n:"ぽぼっと。さんのひとくち粘土図鑑 めじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"food",d:"11月 第2週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ひとくちサイズの粘土ミニチュアがめじるしに。食べ物モチーフ好きに。",img:"bg-pobotto-nendo-zukan-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"おジャ魔女どれみ めじるしアクセサリー ポロンタップver.1（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:300,k:"全9種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ポロンタップ型のめじるし第1弾。再販で揃え直したい。",img:"bg-ojamajo-doremi-mejirushi-polontap1.jpg",b:"再販",a:"2026-11-29"},
+{n:"パワーパフ ガールズ めじるしアクセサリー3",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:300,k:"全7種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"パワパフのめじるし第3弾。ポップな色味が目印にぴったり。",img:"bg-powerpuff-girls-mejirushi3.jpg",b:"",a:"2026-11-29"},
+{n:"グレムリン ぬいぐるみマスコット",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ギズモたちがぬいぐるみマスコットに。もふもふ感に期待。",img:"bg-gremlins-plush-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"それいけ！アンパンマン くるりんフェイスアンパンマン",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"くるりん回るフェイスがかわいいアンパンマン。",img:"bg-anpanman-kururin-face.jpg",b:"",a:"2026-11-29"},
+{n:"ドラえもん ベーカリーチャーム",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ベーカリー仕様のドラえもんチャーム。焼きたて感のあるデザインに注目。",img:"bg-doraemon-bakery-charm.jpg",b:"",a:"2026-11-29"},
+{n:"aespa ぷくっとリング",m:"2026-11",t:"gacha",g:"chara",d:"11月 第2週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"aespaのぷくっとリング。推しカラーを引き当てたい。",img:"bg-aespa-pukutto-ring.jpg",b:"",a:"2026-11-29"},
+{n:"ジュエルペット キラキラミラー風コレクション",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第2週",p:400,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"キラキラミラー風のジュエルペット。平成かわいいの波が来ている。",img:"bg-jewelpet-kirakira-mirror.jpg",b:"",a:"2026-11-29"},
+{n:"アニメ「桜蘭高校ホスト部」 つまんでつなげてますこっと",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:400,k:"全14種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ホスト部メンバーをつなげて飾れるマスコット。全14種の大所帯。",img:"bg-ouran-host-club-tsumande.jpg",b:"",a:"2026-11-29"},
+{n:"機動戦士ガンダムSEED FREEDOM のっかるんです♪フィギュア",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第2週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ちょこんと乗っかるSEED FREEDOMのフィギュア。デスクの端に置きたい。",img:"bg-gundam-seed-freedom-nokkarundesu.jpg",b:"",a:"2026-11-29"},
+{n:"モンチッチ ふわふわカラともマスコット",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第2週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ふわふわモンチッチのカラともマスコット。色違いで揃えたい。",img:"bg-monchhichi-fuwafuwa-karatomo.jpg",b:"",a:"2026-11-29"},
+{n:"お文具といっしょ カプセルラバーマスコット～おでんであったまるんです～",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第2週",p:300,k:"全7種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"おでんであったまるお文具さんたち。冬にぴったりのテーマ。",img:"bg-obungu-capsule-rubber-mascot-oden.jpg",b:"",a:"2026-11-29"},
+{n:"【フラットガシャポン】ジョジョの奇妙な冒険 マウスシートコレクション",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:500,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ジョジョのマウスシートコレクション。デスク周りをジョジョ化したい。",img:"bg-jojo-mouse-sheet.jpg",b:"",a:"2026-11-29"},
+{n:"銀魂 めじるしアクセサリー3 ～身に着けている物で趣味が大体分かる～",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"身に着けている物で趣味が大体分かる、銀魂のめじるし第3弾。",img:"bg-gintama-mejirushi3.jpg",b:"",a:"2026-11-29"},
+{n:"STAR WARS ボトルキャップコレクション マンダロリアン・アンド・グローグー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"マンダロリアンとグローグーのボトルキャップ。並べると壮観そう。",img:"bg-starwars-bottlecap-mandalorian-grogu.jpg",b:"",a:"2026-11-29"},
+{n:"アイドリッシュセブン ふわふわぬいバッジvol.1",m:"2026-11",t:"gacha",g:"game",d:"11月 第2週",p:500,k:"全7種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"アイナナのふわふわぬいバッジ第1弾。推しを引けるか運試し。",img:"bg-idolish7-fuwafuwa-nui-badge1.jpg",b:"",a:"2026-11-29"},
+{n:"とんがり帽子のアトリエ めじるしアクセサリー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第2週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"とんがり帽子のアトリエがめじるしに。繊細な世界観が小物になった。",img:"bg-tongari-boushi-atelier-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"Lil ala mode スイングコレクション ～天使と悪魔～",m:"2026-11",t:"gacha",g:"chara",d:"11月 第2週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"天使と悪魔のスイングコレクション。甘辛ミックスな世界観。",img:"bg-lil-ala-mode-swing-angel-devil.jpg",b:"",a:"2026-11-29"},
+{n:"まちぼうけ 冬の場合 その2",m:"2026-11",t:"gacha",g:"other",d:"11月 第2週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"冬のまちぼうけ第2弾。寒そうに待つ姿が愛おしい。",img:"bg-machibouke-fuyu-no-baai-2.jpg",b:"",a:"2026-11-29"},
+{n:"PROJECT R.E.D. まちぼうけ",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第2週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"PROJECT R.E.D.がまちぼうけに参戦。メカ×まちぼうけの異色コラボ。",img:"bg-project-red-machibouke.jpg",b:"",a:"2026-11-29"},
+{n:"チロルチョコ めじるしアクセサリー2",m:"2026-11",t:"gacha",g:"food",d:"11月 第2週",p:300,k:"全7種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"チロルチョコのパッケージがめじるしに。第2弾はどの味が来るか楽しみ。",img:"bg-tirolchoco-mejirushi2.jpg",b:"",a:"2026-11-29"},
+{n:"【ガシャポンバンダイオフィシャルショップ限定再販】サンリオキャラクターズ 夢みるエンジェルスイング2（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"夢みるエンジェルのスイング第2弾がショップ限定再販。天使サンリオは鉄板。",img:"bg-sanrio-yumemiru-angel-swing2.jpg",b:"再販",a:"2026-11-29"},
+{n:"【ガシャポンバンダイオフィシャルショップ限定再販】たまごっち カラフルマルチチャーム（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"カラフルなマルチチャームが再販。たまごっち30周年の流れで再び。",img:"bg-tamagotchi-colorful-multi-charm.jpg",b:"再販",a:"2026-11-29"},
+{n:"モリゾーとキッコロ めじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"chara",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"愛・地球博のモリゾーとキッコロが再販。懐かしさで回したい。",img:"bg-morizo-kikkoro-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"妖怪ウォッチ ミニチュアパッケージコレクション（再販）",m:"2026-11",t:"gacha",g:"game",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"妖怪ウォッチのパッケージミニチュアが再販。当時物感がたまらない。",img:"bg-yokai-watch-miniature-package.jpg",b:"再販",a:"2026-11-29"},
+{n:"PEANUTS めじるしアクセサリー FUNNY ver.（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"スヌーピーたちのFUNNYなめじるしが再販。",img:"bg-peanuts-mejirushi-funny.jpg",b:"再販",a:"2026-11-29"},
+{n:"クレヨンしんちゃん ミニチュアパッケージコレクション２（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"しんちゃんのパッケージミニチュア第2弾が再販。",img:"bg-shinchan-miniature-package2.jpg",b:"再販",a:"2026-11-29"},
+{n:"機動戦士ガンダム ROBOT魂 ミニチュアコレクション（再販）",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第3週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ROBOT魂のパッケージをミニチュア化。再販で棚に並べたい。",img:"bg-gundam-robot-damashii-miniature.jpg",b:"再販",a:"2026-11-29"},
+{n:"ケロロ軍曹 ちびケロめじるしアクセサリーであります（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ちびケロたちのめじるしが再販であります。",img:"bg-keroro-chibikero-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"お茶犬・お茶猫 めじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"平成の癒しキャラ、お茶犬とお茶猫がめじるしで再販。",img:"bg-ocha-inu-neko-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"ハイキュー!! めじるしアクセサリー アニマルver.1（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"アニマル姿のハイキューめじるし第1弾が再販。",img:"bg-haikyu-mejirushi-animal1.jpg",b:"再販",a:"2026-11-29"},
+{n:"NO MORE映画泥棒 めじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"other",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"映画泥棒のめじるしが再販。映画館でおなじみのあの人が小物に。",img:"bg-no-more-eiga-dorobo-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"“ディズニーキャラクター” なかよしペアスイング3",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"なかよしペアで揺れるスイング第3弾。ペアで飾りたい。",img:"bg-disney-nakayoshi-pair-swing3.jpg",b:"",a:"2026-11-29"},
+{n:"赤見かるび たべすぎまして・・・",m:"2026-11",t:"gacha",g:"chara",d:"11月 第3週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"赤見かるびの「たべすぎまして・・・」がガチャに。お肉の表現に注目。",img:"bg-akamikarubi-tabesugimashite.jpg",b:"",a:"2026-11-29"},
+{n:"勝利の女神：NIKKE まちぼうけ",m:"2026-11",t:"gacha",g:"game",d:"11月 第3週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"NIKKEの面々がまちぼうけに。待つ姿も様になる。",img:"bg-nikke-machibouke.jpg",b:"",a:"2026-11-29"},
+{n:"初音ミク めじるしアクセサリー",m:"2026-11",t:"gacha",g:"game",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ミクのめじるしアクセサリー。ツインテールモチーフのデザインに期待。",img:"bg-hatsune-miku-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"TOM and JERRY なりきりハンバーガーマスコットチャーム",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ハンバーガーに変身したトムとジェリー。なりきり具合が楽しい。",img:"bg-tom-and-jerry-hamburger-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"“ピクサーキャラクター” 手作りおやつチャーム #しぼりクッキー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"しぼりクッキー風のピクサーチャーム。手作り感のある質感に期待。",img:"bg-pixar-tezukuri-oyatsu-shibori-cookie.jpg",b:"",a:"2026-11-29"},
+{n:"名探偵コナン ぎゅーこっと2",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ぎゅっと抱きしめポーズのコナンたち、第2弾。",img:"bg-conan-gyukotto2.jpg",b:"",a:"2026-11-29"},
+{n:"capsuleトルソー “ディズニーキャラクター” ミニチュア＆パッケージコレクション",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"トルソー×ディズニーのミニチュアパッケージ。衣装展示みたいに飾りたい。",img:"bg-capsule-torso-disney-miniature-package.jpg",b:"",a:"2026-11-29"},
+{n:"メイドインアビス めじるしアクセサリー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"アビスの面々がめじるしに。深界の小物が手元に来る。",img:"bg-made-in-abyss-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"劇場版『チェンソーマン レゼ篇』 まちぼうけ",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"劇場版レゼ篇のまちぼうけ。映画の余韻で回したい。",img:"bg-chainsawman-reze-machibouke.jpg",b:"",a:"2026-11-29"},
+{n:"すとぷり めじるしアクセサリー",m:"2026-11",t:"gacha",g:"chara",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"すとぷりのめじるしアクセサリー。推しメンカラーを狙いたい。",img:"bg-sutopuri-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"リメンバー・ミー スイングマスコット",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"リメンバー・ミーのスイングマスコット。色鮮やかな世界観が小物に。",img:"bg-remember-me-swing-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"“ディズニーキャラクター” 雪だるまふわふわめじるしアクセサリー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"雪だるま姿のディズニーキャラがふわふわめじるしに。",img:"bg-disney-yukidaruma-fuwafuwa-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ 雪だるまふわふわめじるしアクセサリー",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"雪だるまサンリオのふわふわめじるし。冬の相棒にしたい。",img:"bg-sanrio-yukidaruma-fuwafuwa-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"よこみぞゆりのなんでもいきもの ふわふわめじるしアクセサリー",m:"2026-11",t:"gacha",g:"animal",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"なんでもいきものがふわふわめじるしに。ゆるさが魅力。",img:"bg-nandemo-ikimono-fuwafuwa-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"まちぼうけ ダイナーの場合",m:"2026-11",t:"gacha",g:"other",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ダイナーで待つまちぼうけ。レトロな世界観が合いそう。",img:"bg-machibouke-diner.jpg",b:"",a:"2026-11-29"},
+{n:"こんなこいるかな フォトフレームマスコット",m:"2026-11",t:"gacha",g:"chara",d:"11月 第3週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"絵本の世界がフォトフレームマスコットに。写真と一緒に飾りたい。",img:"bg-konnako-irukana-photo-frame.jpg",b:"",a:"2026-11-29"},
+{n:"Sassy めじるしアクセサリー2",m:"2026-11",t:"gacha",g:"chara",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ベビーブランドSassyのめじるし第2弾。カラフルで目立つ。",img:"bg-sassy-mejirushi2.jpg",b:"",a:"2026-11-29"},
+{n:"クレヨンしんちゃん まちぼうけ8 『映画クレヨンしんちゃん 暗黒タマタマ大追跡』",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"映画『暗黒タマタマ大追跡』のまちぼうけ第8弾。名作映画回。",img:"bg-shinchan-machibouke8-ankoku-tamatama.jpg",b:"",a:"2026-11-29"},
+{n:"クレヨンしんちゃん カラともマスコット",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"しんちゃんのカラともマスコット。色違いコンプに挑みたい。",img:"bg-shinchan-karatomo-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"ホロライブ カラフルカラビナもふしっぽマスコット",m:"2026-11",t:"gacha",g:"game",d:"11月 第3週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"もふもふしっぽが付いたホロライブのマスコット。カラビナ付きで実用的。",img:"bg-hololive-mofushippo-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"ウルトラマン ウルトラ怪獣ぽんちょめじるしアクセサリー",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ぽんちょを着たウルトラ怪獣たちのめじるし。怪獣側が主役。",img:"bg-ultraman-kaiju-poncho-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"【フラットガシャポン】シュガーバニーズ クリアラバーコースター",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"シュガーバニーズのクリアコースター。平成サンリオの復権を感じる。",img:"bg-sugarbunnies-clear-rubber-coaster.jpg",b:"",a:"2026-11-29"},
+{n:"メゾピアノ グッズコレクション",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:400,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"メゾピアノのグッズコレクション。ベリエちゃん世代に刺さる。",img:"bg-mezzo-piano-goods-collection.jpg",b:"",a:"2026-11-29"},
+{n:"キングダム Comics Charm Collection",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全12種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"キングダムのコミックスチャーム。全12種で原作カバーを再現。",img:"bg-kingdom-comics-charm.jpg",b:"",a:"2026-11-29"},
+{n:"【フラットガシャポン】キングダム ポスターコレクション",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全10種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"キングダムのポスターコレクション。額に入れて飾りたい。",img:"bg-kingdom-poster-collection.jpg",b:"",a:"2026-11-29"},
+{n:"豆ガシャ本 「犬夜叉」",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:500,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"豆ガシャ本に犬夜叉が登場。小さな豆本の再現度に注目。",img:"bg-mame-gashabon-inuyasha.jpg",b:"",a:"2026-11-29"},
+{n:"ちびまる子ちゃん＆クレヨンしんちゃん ラバーマスコット",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"まる子としんちゃんの夢コラボがラバーマスコットに。",img:"bg-maruko-shinchan-rubber-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"【フラットガシャポン】ゴジラ MOVIEクリアファイルコレクション",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第3週",p:400,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ゴジラ映画のクリアファイルコレクション。歴代ポスター柄に期待。",img:"bg-godzilla-movie-clearfile.jpg",b:"",a:"2026-11-29"},
+{n:"Art in Gashapon 昆虫骨格標本",m:"2026-11",t:"gacha",g:"animal",d:"11月 第3週",p:1000,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"昆虫の骨格標本を再現した本格派。1,000円の価値ある作り込み。",img:"bg-konchu-kokkaku-hyohon.jpg",b:"",a:"2026-11-29"},
+{n:"ハリー・ポッター ディスプレイコレクション～魔法の杖～",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"魔法の杖のディスプレイコレクション。杖を並べて飾りたい。",img:"bg-harry-potter-wand-display.jpg",b:"",a:"2026-11-29"},
+{n:"きらりん☆レボリューション つまんでつなげてますこっと",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全12種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"きらりんレボリューションがつまんでつなげてに。平成女児の記憶がよみがえる。",img:"bg-kirarin-revolution-tsumande.jpg",b:"",a:"2026-11-29"},
+{n:"怒ったおおきいわんぴーすわんちゃあぁぁん2",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"怒ったわんぴーすわん第2弾。迫力の造形がクセになる。",img:"bg-okotta-onepiece-wanchan2.jpg",b:"",a:"2026-11-29"},
+{n:"MINECRAFT ミニチュアパッケージチャーム",m:"2026-11",t:"gacha",g:"game",d:"11月 第3週",p:400,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"マイクラのパッケージミニチュアチャーム。箱ごと飾りたい。",img:"bg-minecraft-miniature-package-charm.jpg",b:"",a:"2026-11-29"},
+{n:"パチンコ魂 SANYO サウンドコレクション",m:"2026-11",t:"gacha",g:"other",d:"11月 第3週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"SANYOのパチンコサウンドコレクション。音が出る系はつい回したくなる。",img:"bg-pachinko-damashii-sanyo.jpg",b:"",a:"2026-11-29"},
+{n:"HOT WHEELS™ ミニチュアパッケージチャーム",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ホットウィールのパッケージをそのままミニチュアにしたチャーム。",img:"bg-hot-wheels-miniature-package-charm.jpg",b:"",a:"2026-11-29"},
+{n:"JRはたらく電車 カラフルマルチチャーム",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"はたらく電車たちのマルチチャーム。電車好きキッズにも。",img:"bg-jr-hataraku-densha-multicharm.jpg",b:"",a:"2026-11-29"},
+{n:"【CAP'in GALLERY】クマども FIGURE COLLECTION",m:"2026-11",t:"gacha",g:"animal",d:"11月 第3週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"クマどものフィギュアコレクション。むっちり感に期待。",img:"bg-kumadomo-figure-collection.jpg",b:"",a:"2026-11-29"},
+{n:"【CAP'in GALLERY】SANRIO CHARACTERS Sugar & Spice",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"Sugar & SpiceなサンリオのCAP'in GALLERY作。甘辛デザイン。",img:"bg-sanrio-sugar-and-spice.jpg",b:"",a:"2026-11-29"},
+{n:"【CAP'in GALLERY】Mooney the Ghost by Koichi Yairi フィギュアコレクション",m:"2026-11",t:"gacha",g:"chara",d:"11月 第3週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"Koichi YairiのMooney the Ghostがフィギュアに。アートトイ枠の一品。",img:"bg-mooney-the-ghost-figure.jpg",b:"",a:"2026-11-29"},
+{n:"デジモンアドベンチャー めじるしアクセサリー3",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:300,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"デジモンのめじるし第3弾。パートナーデジモンを付けたい。",img:"bg-digimon-adventure-mejirushi3.jpg",b:"",a:"2026-11-29"},
+{n:"MARVEL スパイダーマン めじるしアクセサリー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"スパイダーマンのめじるし。ウェブ模様のデザインに注目。",img:"bg-marvel-spiderman-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"ケアベア™ カラフルマルチチャーム",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ケアベアのカラフルマルチチャーム。お腹のマークで選べる楽しさ。",img:"bg-carebears-colorful-multicharm.jpg",b:"",a:"2026-11-29"},
+{n:"クローズ＆WORST カプセルフィギュアコレクション",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"クローズ＆WORSTのカプセルフィギュア。硬派な造形が光る。",img:"bg-crows-worst-capsule-figure.jpg",b:"",a:"2026-11-29"},
+{n:"のびのび！ぼにゃる ねこちゃあぁぁん",m:"2026-11",t:"gacha",g:"animal",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"のびのびにゃんこのマスコット。ゆるい造形が癒し。",img:"bg-nobinobi-bonyaru-nekochan.jpg",b:"",a:"2026-11-29"},
+{n:"SIROCARA めじるしアクセサリー",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"SIROCARAの真っ白な世界がめじるしに。",img:"bg-sirocara-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター おっきなお月さまライトマスコット3",m:"2026-11",t:"gacha",g:"game",d:"11月 第3週",p:600,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"お月さまライトのポケモンマスコット第3弾。光る系は飾って楽しい。",img:"bg-pokemon-okkina-otsukisama-light3.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター スイングコレクションType:Water",m:"2026-11",t:"gacha",g:"game",d:"11月 第3週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"シャワーズ／ニョロゾ／スイクン／ラブカス／ポッチャマ",c:"水タイプのスイングコレクション。シャワーズたちの透明感に期待。",img:"bg-pokemon-swing-type-water.jpg",b:"",a:"2026-11-29"},
+{n:"ナルミヤキャラクターズ めじるしアクセサリー2",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:300,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ナルミヤキャラのめじるし第2弾。平成女児ホイホイな顔ぶれ。",img:"bg-narumiya-characters-mejirushi2.jpg",b:"",a:"2026-11-29"},
+{n:"MARVEL コレキャラ！めじるしアクセサリー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"コレキャラ！版マーベルのめじるし。デフォルメ具合がかわいい。",img:"bg-marvel-korechara-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"ハイキュー!! ねむらせ隊3",m:"2026-11",t:"gacha",g:"anime",d:"11月 第3週",p:400,k:"全7種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"眠るハイキュー面々のねむらせ隊第3弾。",img:"bg-haikyu-nemurasetai3.jpg",b:"",a:"2026-11-29"},
+{n:"ポンデクルール ちいかわ マルチカラーパウダー",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第3週",p:500,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ちいかわのマルチカラーパウダー。コスメ系ガチャは珍しい。",img:"bg-pon-de-couleur-chiikawa-multicolor-powder.jpg",b:"",a:"2026-11-29"},
+{n:"仮面ライダーマイス GPライダーエグズ03",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第3週",p:500,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ライダーエグズ第3弾。集めるほど棚がにぎやかになる。",img:"bg-kamen-rider-mais-gp-eggs03.jpg",b:"",a:"2026-11-29"},
+{n:"ピクミン めじるしアクセサリー2（再販）",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:300,k:"全9種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ピクミンのめじるし第2弾が再販。傘にずらっと付けたい。",img:"bg-pikumin-mejirushi2.jpg",b:"再販",a:"2026-11-29"},
+{n:"【ジャンボカードダス/フラットガシャポン】たまごっち ジャンボシールダス２（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第4週",p:200,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ジャンボシールダスのたまごっち第2弾が再販。200円で回せる手軽さ。",img:"bg-tamagotchi-jumbo-seal2.jpg",b:"再販",a:"2026-11-29"},
+{n:"ケロロ軍曹 つまんでつなげてマスコットであります（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全10種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"ケロロ軍曹／タママ二等兵／ギロロ伍長／クルル曹長／ドロロ兵長",c:"ケロロ小隊をつなげて飾れるマスコットが再販。",img:"bg-keroro-tsumande.jpg",b:"再販",a:"2026-11-29"},
+{n:"ピーターラビット™ めじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第4週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ピーターラビットのめじるしが再販。絵本の優しい色味。",img:"bg-peter-rabbit-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"ゲゲゲの鬼太郎（第4期） めじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"第4期鬼太郎のめじるしが再販。レトロな絵柄が魅力。",img:"bg-kitaro-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"パワーパフ ガールズ ブリスターチャームコレクション（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:400,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ブリスターパッケージ風チャームが再販。おもちゃ感が強い。",img:"bg-powerpuff-blister-charm.jpg",b:"再販",a:"2026-11-29"},
+{n:"MINITEEN ぷっくりめじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:300,k:"全13種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"MINITEENのぷっくりめじるしが再販。全13種の大ボリューム。",img:"bg-miniteen-pukkuri-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"なめこ栽培キット ぬいぐるみマスコット（再販）",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"なめこのぬいぐるみマスコットが再販。んふんふな存在感。",img:"bg-nameko-nuigurumi-mascot.jpg",b:"再販",a:"2026-11-29"},
+{n:"MINECRAFT カラフルキーボードチャーム（再販）",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:300,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"キーボードに付けられるマイクラチャームが再販。デスク周りに。",img:"bg-minecraft-keyboard-charm.jpg",b:"再販",a:"2026-11-29"},
+{n:"ぷちきゅあ めじるしアクセサリー ～Heart Collection～（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ぷちきゅあのハートコレクションが再販。小さいプリキュアたちが集合。",img:"bg-puchikyua-mejirushi-heart.jpg",b:"再販",a:"2026-11-29"},
+{n:"サンリオキャラクターズ ジェリーデコバンド（再販）",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ジェリー素材のデコバンドが再販。ぷにぷに感が楽しみ。",img:"bg-sanrio-jelly-deco-band.jpg",b:"再販",a:"2026-11-29"},
+{n:"仮面ライダーシリーズ めじるしアクセサリーBEST（再販）",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第4週",p:300,k:"全10種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ライダーめじるしのベスト盤が再販。歴代をまとめて付けたい。",img:"bg-kamen-rider-mejirushi-best.jpg",b:"再販",a:"2026-11-29"},
+{n:"Disney Princess コスチュームめじるしアクセサリー（再販）",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"プリンセスのコスチュームがめじるしに。再販で揃えたい。",img:"bg-disney-princess-costume-mejirushi.jpg",b:"再販",a:"2026-11-29"},
+{n:"カプセリウム ドラゴンクエスト（再販）",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:600,k:"全3種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ドラクエのカプセリウムが再販。カプセルごと飾るタイプ。",img:"bg-capserium-dragon-quest.jpg",b:"再販",a:"2026-11-29"},
+{n:"るかっぷミニチュアコレクション 銀魂",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"るかっぷのミニチュア版に銀魂が登場。見上げるポーズを再現。",img:"bg-rukapp-miniature-gintama.jpg",b:"",a:"2026-11-29"},
+{n:"ざわざわ森のがんこちゃん ミニチュアパッケージチャーム",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"がんこちゃんのパッケージチャーム。ざわざわ森の面々が並ぶ。",img:"bg-gankochan-miniature-package.jpg",b:"",a:"2026-11-29"},
+{n:"カプキャラ にゃんこ大戦争14周年Special",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"にゃんこ大戦争14周年のカプキャラ。記念感のあるラインナップ。",img:"bg-capchara-nyanko-14th-special.jpg",b:"",a:"2026-11-29"},
+{n:"“ディズニーキャラクター” クリスタルめじるしアクセサリー",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"クリスタルな輝きのディズニーめじるし。光に透かして見たい。",img:"bg-disney-crystal-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"Poppy Playtime めじるしアクセサリー",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"Poppy Playtimeのめじるし。ハギーワギーの存在感が強い。",img:"bg-poppy-playtime-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"東野圭吾 『ガリレオ』シリーズ ブックチャーム",m:"2026-11",t:"gacha",g:"other",d:"11月 第4週",p:300,k:"全11種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ガリレオシリーズのブックチャーム。全11種で本棚みたいに並べたい。",img:"bg-galileo-book-charm.jpg",b:"",a:"2026-11-29"},
+{n:"つめとぎにゃんこ",m:"2026-11",t:"gacha",g:"animal",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"爪とぎするにゃんこのフィギュア。猫あるあるの再現。",img:"bg-tsumetogi-nyanko.jpg",b:"",a:"2026-11-29"},
+{n:"アイカツ！ ヘアコームコレクション",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:400,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"アイカツ！のヘアコームコレクション。実物コームとして使えるのが嬉しい。",img:"bg-aikatsu-hair-comb.jpg",b:"",a:"2026-11-29"},
+{n:"テレタビーズ カラふるリングチャーム",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:500,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"テレタビーズのカラフルリングチャーム。原色のポップさ。",img:"bg-teletubbies-colorful-ring-charm.jpg",b:"",a:"2026-11-29"},
+{n:"beco+81 ライトマスコット",m:"2026-11",t:"gacha",g:"other",d:"11月 第4週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"beco+81のライトマスコット。光るアートピースのような一品。",img:"bg-beco81-light-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"NCT WISH つまんでつなげてますこっと",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:400,k:"全12種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"NCT WISHのつまんでつなげて。全12種で全員つなげたい。",img:"bg-nct-wish-tsumande.jpg",b:"",a:"2026-11-29"},
+{n:"機動戦士ガンダム MOBILE SUIT ENSEMBLE ガンダムメカⅡ",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第4週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"モビルスーツアンサンブルのガンダムメカ第2弾。組み替え遊びも。",img:"bg-gundam-mse-gundam-mecha2.jpg",b:"",a:"2026-11-29"},
+{n:"ソニック ドットフィギュア めじるしアクセサリー",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ドット絵ソニックのフィギュアめじるし。レトロゲーム感が強い。",img:"bg-sonic-dot-figure-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"おジャ魔女どれみ めじるしアクセサリー ポロンタップver.2",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全9種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ポロンタップめじるし第2弾。第1弾と合わせて揃えたい。",img:"bg-ojamajo-mejirushi-porontap2.jpg",b:"",a:"2026-11-29"},
+{n:"しばんばん めじるしアクセサリー2",m:"2026-11",t:"gacha",g:"animal",d:"11月 第4週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"しばんばんのめじるし第2弾。柴犬のゆるさが全開。",img:"bg-shibanban-mejirushi2.jpg",b:"",a:"2026-11-29"},
+{n:"逆転裁判 つまんでつなげてますこっと",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:400,k:"全10種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"逆転裁判の面々をつなげるマスコット。「異議あり！」の手がポイント。",img:"bg-gyakuten-saiban-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"じょせまる ミニチュアパッケージチャーム",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"じょせまるのパッケージミニチュアチャーム。",img:"bg-josemaru-miniature-package.jpg",b:"",a:"2026-11-29"},
+{n:"いちご100％ Comics Charm Collection02",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:400,k:"全10種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"いちご100％のコミックスチャーム第2弾。カバーの再現に注目。",img:"bg-ichigo100-comics-charm02.jpg",b:"",a:"2026-11-29"},
+{n:"マクロスF(フロンティア) ミニCDコレクション2",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:400,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"マクロスFのミニCD第2弾。ジャケット再現がファン心をくすぐる。",img:"bg-macrossf-minicd2.jpg",b:"",a:"2026-11-29"},
+{n:"カードキャプターさくら 桜マスコットチャーム",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"さくらのマスコットチャーム。バトルコスチュームの再現に期待。",img:"bg-ccsakura-sakura-mascot.jpg",b:"",a:"2026-11-29"},
+{n:"“ディズニーキャラクター” Holidayオーナメントチャーム",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:400,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ホリデー仕様のオーナメントチャーム。ツリーにも飾れる。",img:"bg-disney-holiday-ornament.jpg",b:"",a:"2026-11-29"},
+{n:"さんりおきゃらくたぁず 和みの抹茶ふぃぎゅあ",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"抹茶色のサンリオフィギュア。和の色味が新鮮。",img:"bg-sanrio-matcha-figure.jpg",b:"",a:"2026-11-29"},
+{n:"みいつけた！ カラフルマルチチャーム",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"みいつけた！のマルチチャーム。コッシーの色が目立つ。",img:"bg-miitsuketa-colorful-multi-charm.jpg",b:"",a:"2026-11-29"},
+{n:"ラブライブ！シリーズ15周年記念企画 ミニCDコレクション3",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:500,k:"全20種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ラブライブ15周年のミニCD第3弾。全20種の特大ボリューム。",img:"bg-lovelive-minicd3.jpg",b:"",a:"2026-11-29"},
+{n:"Pigeon ピジョンミニチャーム2",m:"2026-11",t:"gacha",g:"food",d:"11月 第4週",p:300,k:"全7種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ピジョンのベビー用品ミニチャーム第2弾。ママの心にも刺さる。",img:"bg-pigeon-minicharm2.jpg",b:"",a:"2026-11-29"},
+{n:"mojojojo めじるしアクセサリー",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"mojojojoのめじるし。テディの世界観がそのまま小物に。",img:"bg-mojojojo-mejirushi.jpg",b:"",a:"2026-11-29"},
+{n:"牧場物語 スイングコレクション",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:300,k:"全6種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"牧場物語のスイングコレクション。収穫物モチーフにほっこり。",img:"bg-bokujo-monogatari-swing.jpg",b:"",a:"2026-11-29"},
+{n:"HG ゴジラ-0.0",m:"2026-11",t:"gacha",g:"mecha",d:"11月 第4週",p:500,k:"全4種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ゴジラ-0.0のHGフィギュア。新作ゴジラの造形に注目。",img:"bg-hg-gojira-00.jpg",b:"",a:"2026-11-29"},
+{n:"いきもの大図鑑アドバンス クワガタ03",m:"2026-11",t:"gacha",g:"animal",d:"11月 第4週",p:1500,k:"全3種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"タランドゥスオオツヤクワガタ／ケルブスミヤマクワガタ／ユダイクスミヤマクワガタ",c:"クワガタ第3弾は1,500円の本格造形。標本みたいに飾りたい。",img:"bg-ikimono-kuwagata03.jpg",b:"",a:"2026-11-29"},
+{n:"ニャンちゅう カラフルマルチチャーム",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:400,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ニャンちゅうのカラフルマルチチャーム。元気な黄色が目印。",img:"bg-nyanchu-colorful-multi-charm.jpg",b:"",a:"2026-11-29"},
+{n:"otome to okaka ファッションカラビナマスコットチャーム",m:"2026-11",t:"gacha",g:"chara",d:"11月 第4週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ファッションカラビナ付きマスコットチャーム。バッグにそのまま付けられる。",img:"bg-otome-okaka-fashion-karabiner.jpg",b:"",a:"2026-11-29"},
+{n:"＃ハッシュタグつける 葬送のフリーレン",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全10種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"フリーレンのハッシュタグチャーム。全10種の言葉選びが気になる。",img:"bg-frieren-hashtag.jpg",b:"",a:"2026-11-29"},
+{n:"コンタック カラフルマルチチャーム",m:"2026-11",t:"gacha",g:"food",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"コンタックのマルチチャーム。まさかのお薬パッケージ系。",img:"bg-contac-colorful-multi-charm.jpg",b:"",a:"2026-11-29"},
+{n:"サンリオキャラクターズ フロッキークリップ～ラテクマデザイン～",m:"2026-11",t:"gacha",g:"kawaii",d:"11月 第4週",p:300,k:"全7種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ラテクマデザインのフロッキークリップ。もこもこ感が冬らしい。",img:"bg-sanrio-flocky-clip-latekuma.jpg",b:"",a:"2026-11-29"},
+{n:"タコピーの原罪 めじるしアクセサリー ハッピーキラキラver.",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"タコピーのハッピーキラキラなめじるし。原作とのギャップがすごい。",img:"bg-takopii-mejirushi-happykira.jpg",b:"",a:"2026-11-29"},
+{n:"妖怪ウォッチ フェイスぬいぐるみ",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:500,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"妖怪ウォッチのフェイスぬいぐるみ。ジバニャンの顔がドンと来る。",img:"bg-yokaiwatch-face-plush.jpg",b:"",a:"2026-11-29"},
+{n:"ポケットモンスター トートバッグ＆ポーチコレクションvol.12",m:"2026-11",t:"gacha",g:"game",d:"11月 第4週",p:400,k:"全8種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ポケモンのトートバッグ＆ポーチ第12弾。実用雑貨の息の長さ。",img:"bg-pokemon-totebag-pouch12.jpg",b:"",a:"2026-11-29"},
+{n:"とっとこハム太郎 スイングマスコット～スペシャルカラーver.～",m:"2026-11",t:"gacha",g:"anime",d:"11月 第4週",p:300,k:"全5種",mk:"bandai",md:"バンダイ（ガシャポン）",lu:"",c:"ハム太郎のスペシャルカラースイング。キラキラ版で再登場。",img:"bg-hamtaro-swing-specialcolor.jpg",b:"",a:"2026-11-29"},
+{n:"STRANGER THINGS メタルチャームマスコット",m:"2026-11",t:"gacha",g:"anime",d:"11月23日週発売",p:400,k:"全6種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"STRANGER THINGS／DEMOGORGON／HELLFIRE CLUB／HAWKINS HIGH SCHOOL／WSQK VAN／Vecna Stained Glass",c:"ストレンジャー・シングスのメタルチャーム。Vecnaのステンドグラス柄が目玉。",img:"tta-stranger-things-metal-charm.jpg",b:"",a:"2026-11-29"},
+{n:"でふぉラバ! アニメ「グロウアップショウ ～ひまわりのサーカス団～」キーホルダー",m:"2026-11",t:"gacha",g:"anime",d:"11月23日週発売",p:300,k:"全6種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"鶴巻瑞佳／川澄桜翔／五十土五十鈴＆吾野伊万里／由良 葵＆由良 茜／酒匂 雫＆スヴェトラーナ／間宮 凛＆麻利亜",c:"グロウアップショウのデフォルメラバー。サーカス団の面々が集合。",img:"tta-defo-growupshow-himawari.jpg",b:"",a:"2026-11-29"},
+{n:"プラレールキーホルダーSP クリアver.",m:"2026-11",t:"gacha",g:"mecha",d:"11月23日週発売",p:300,k:"全5種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"E5系新幹線はやぶさ／E7系新幹線かがやき／923形ドクターイエロー／EF65 カートレイン／E235系山手線",c:"プラレールのクリアver.キーホルダー。透ける車両が涼しげ。",img:"tta-plarail-keyholder-sp-clear.jpg",b:"",a:"2026-11-29"},
+{n:"ポケモン 30周年 メタルチャームマスコット イーブイフレンズ",m:"2026-11",t:"gacha",g:"game",d:"11月16日週発売",p:300,k:"全9種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"イーブイ／シャワーズ／サンダース／ブースター／エーフィ／ブラッキー／リーフィア／グレイシア／ニンフィア",c:"イーブイフレンズ全9種のメタルチャーム。ブイズコンプに挑みたい。",img:"tta-Y905575.jpg",b:"",a:"2026-11-29"},
+{n:"miffy きらきら星空の めじるしガチャマスコット",m:"2026-11",t:"gacha",g:"kawaii",d:"11月16日週発売",p:300,k:"全5種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"Moonlight miffy／Shooting Star miffy／Starlight miffy／Ghost miffy／Rainy Day boris",c:"星空テーマのミッフィーめじるし。ゴーストミッフィーが気になる。",img:"tta-Y912016.jpg",b:"",a:"2026-11-29"},
+{n:"でふぉラバ! ウマ娘 プリティーダービー キーホルダー",m:"2026-11",t:"gacha",g:"game",d:"11月23日週発売",p:300,k:"全7種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"ヴィルシーナ／ブエナビスタ／オルフェーヴル／ジェンティルドンナ／アーモンドアイ／ラッキーライラック／ヴィクトワールピサ",c:"ウマ娘のデフォルメラバー。名馬モチーフの7種が揃う。",img:"tta-Y911125.jpg",b:"",a:"2026-11-29"},
+{n:"Hide&Seek かくれんぼフィギュア ズートピア2",m:"2026-11",t:"gacha",g:"anime",d:"11月9日週発売",p:400,k:"全3種",mk:"takaratomy",md:"タカラトミーアーツ",lu:"パウバート／ニック・ワイルド／ジュディ・ホップス",c:"ズートピア2のかくれんぼフィギュア。画像は公式ページの公開待ち。",img:"",b:"",a:"2026-11-29"},
+{n:"たっちTouch～こねこ～ マーカーチャーム",m:"2026-11",t:"gacha",g:"animal",d:"11月20日発売",p:300,k:"全5種",mk:"kitanclub",md:"キタンクラブ",lu:"ミケ／トラ／ハチワレ／クロ／シロ",c:"こねこのマーカーチャーム。ミケやハチワレ、推しの柄を狙いたい。",img:"kitan-touch-koneko-marker-charm.jpg",b:"",a:"2026-11-29"},
+{n:"パンクドランカーズ あいつ民芸",m:"2026-11",t:"gacha",g:"other",d:"11月上旬発売",p:500,k:"全5種",mk:"kitanclub",md:"キタンクラブ",lu:"あいつ招き猫／あいつ達磨／あいつ狸／あいつこけし／あいつベコ",c:"あいつが招き猫や達磨になった民芸シリーズ。シュールさが光る。",img:"kitan-aitu-mingei.jpg",b:"",a:"2026-11-29"},
+{n:"おさんぽカエル Fit 宝石箱",m:"2026-11",t:"gacha",g:"animal",d:"11月上旬発売",p:300,k:"全7種（内1種シークレット）",mk:"kitanclub",md:"キタンクラブ",lu:"ルビー／イエロートルマリン／エメラルド／アメジスト／オニキス／ターコイズ／シークレット",c:"宝石箱に入ったおさんぽカエル。シークレット含む全7種。",img:"kitan-osanpokaeru-fit-houseki.jpg",b:"",a:"2026-11-29"}
 ];
 
 /* ============================================================
@@ -2846,6 +3167,42 @@ function render(){
 
 /* ---- detail ---- */
 function specItem(k,v){ return '<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'; }
+/* ---- 商品リンクのコピー ----
+   詳細画面の「この商品のリンクをコピー」は、公開中の個別ページ
+   （GitHub Pages）のURLをコピーする。商品IDは PID_LIST（個別ページの
+   ファイル名と同一）を使う。 */
+const PRODUCT_PAGE_BASE = "https://maru-gacha.github.io/gacha-suke/p/";
+let copyToastTimer = null;
+function showCopyToast(msg){
+  const t = $("copyToast");
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  if(copyToastTimer) clearTimeout(copyToastTimer);
+  copyToastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+function copyTextToClipboard(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject)=>{
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy") ? resolve() : reject(new Error("copy failed")); }
+    catch(e){ reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+function copyProductLink(idx){
+  const url = PRODUCT_PAGE_BASE + PID_LIST[idx] + ".html";
+  copyTextToClipboard(url).then(
+    ()=>showCopyToast("リンクをコピーしました"),
+    ()=>showCopyToast("コピーできませんでした："+url)
+  );
+}
 let currentDetailIdx = -1;
 function openDetail(idx, opts){
   opts = opts || {};
@@ -2857,7 +3214,7 @@ function openDetail(idx, opts){
     .sort((a,b)=> ((b[0].g===p.g)-(a[0].g===p.g)) || ((b[0].mk===p.mk)-(a[0].mk===p.mk)))
     .slice(0,6);
   sheet.innerHTML =
-    '<div class="sheet-head"><button type="button" class="back-btn" id="closeSheet">‹ もどる</button></div>'+
+    '<div class="sheet-head"><button type="button" class="back-btn" id="closeSheet">‹ もどる</button><button type="button" class="copy-btn" id="copyLinkBtn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>この商品のリンクをコピー</button></div>'+
     '<div class="sheet-body">'+
       '<div class="detail-badges badges" style="position:static">'+badgeHTML(p, !!p.a)+
         '<span class="badge" style="background:var(--beige);color:var(--ink)">'+GENRE_LABEL[p.g]+'</span></div>'+
@@ -2900,6 +3257,7 @@ function openDetail(idx, opts){
     related.forEach(([r,i])=>rg.appendChild(cardEl(r,i)));
   }
   sheet.querySelector("#closeSheet").addEventListener("click", closeDetail);
+  sheet.querySelector("#copyLinkBtn").addEventListener("click", ()=>copyProductLink(idx));
   sheet.scrollTop = 0;
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
