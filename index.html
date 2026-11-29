@@ -3696,12 +3696,13 @@ PRODUCTS.push(
    AMAZON_TAG     : AmazonアソシエイトID（?tag= に付与）
    YAHOO_AFF_LINK_ID : Yahoo!ショッピング公式アフィリエイトの affiliateLinkId
                        （affiliate.shopping.yahoo.co.jp/shp-entry 経由・設定済み）
+   MERCARI_AFID   : メルカリアンバサダーの afid（検索リンクの ?afid= に付与・設定済み）
    空文字の間は、そのボタンは素の検索リンクになります。
-   メルカリは広告リンク化の対象外です。
    ============================================================ */
 const AFFILIATE = {
   RAKUTEN_AFF_ID: "591ec4d7.56e7e3d7.591ec4dc.a079f3f4",
   AMAZON_TAG: "marumarupurin-22",
+  MERCARI_AFID: "1312062049",
   YAHOO_AFF_LINK_ID: "A0NRCWsAADeOvS5GxOeLfMXSo_QxBYgWfyB6wyB7mgtddx5rmNpc9G-VvJMWRPjat1jN2VY_q_9400GQgDy8k0veeSBbSRkCLMob3BmAkPdfRwGNG5JxAIEdP0kYvqiGvhu94meibWT7Bnoozjn3g2a37M-bVCT0PN6RdNFkaG74oP-a8YQpgLFbExA"
 };
 function shopLinks(p){
@@ -3717,7 +3718,7 @@ function shopLinks(p){
     : "https://shopping.yahoo.co.jp/search?p="+q;
   return {
     rakuten: rakuten,
-    mercari: "https://jp.mercari.com/search?keyword="+q,
+    mercari: "https://jp.mercari.com/search?keyword="+q+(AFFILIATE.MERCARI_AFID ? "&afid="+encodeURIComponent(AFFILIATE.MERCARI_AFID) : ""),
     amazon: amazon,
     yahoo: yahoo
   };
